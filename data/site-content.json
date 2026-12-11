@@ -1,0 +1,460 @@
+{
+  "_readme": "Public website content drawn ONLY from the CloudBridge business plan. Fields marked TODO are unknown. Items with status 'planned' must not be shown as available. No prices, financials or internal strategy are included on purpose.",
+  "site": {
+    "name": "CloudBridge Technology Consulting",
+    "legalName": "CloudBridge Technology Consulting, LLC",
+    "tagline": "Modernize what already works.",
+    "description": "Senior architects for secure cloud, API and AI modernization across financial services, insurance and healthcare.",
+    "location": "San Diego, California",
+    "delivery": "Remote-first, with on-site work across Southern California as needed",
+    "email": "TODO",
+    "phone": "TODO",
+    "linkedin": "TODO",
+    "bookingUrl": "TODO",
+    "pricingPolicy": "No prices anywhere on the public site. All calls to action point to a free consultation."
+  },
+  "hero": {
+    "eyebrow": "CloudBridge Technology Consulting",
+    "headline": "Modernize what already works.",
+    "subheadline": "Senior architects for secure cloud, API and AI modernization across financial services, insurance and healthcare.",
+    "primaryCta": "Book a free consultation",
+    "secondaryCta": "See our engagements"
+  },
+  "premise": "Regulated companies still run business-critical systems on older platforms, and rarely have architects who understand both the legacy code and the modern cloud and AI patterns. We close that gap: senior, hands-on engineers, proven delivery methods, and a team sized for mid-sized companies.",
+  "mission": "Help organizations modernize and secure their technology so they can deliver faster, spend less and use AI with confidence.",
+  "proof": {
+    "heading": "Senior experience, applied to your systems",
+    "items": [
+      {
+        "value": "25+",
+        "label": "Years of founder experience in enterprise architecture, full-stack development and test automation",
+        "note": "Founder experience. Hide this item until the founder profile is published, so the label is not left unexplained.",
+        "requiresFounderProfile": true
+      },
+      {
+        "value": "3",
+        "label": "Regulated sectors: financial services, insurance and healthcare"
+      },
+      {
+        "value": "2",
+        "label": "Cloud platforms: Microsoft Azure and AWS"
+      },
+      {
+        "value": "2",
+        "label": "Application stacks: Java/Spring Boot and .NET/C# with Angular"
+      }
+    ],
+    "backgroundIndustries": [
+      "Insurance",
+      "Financial services",
+      "Banking",
+      "Healthcare",
+      "Aviation"
+    ]
+  },
+  "whyUs": [
+    {
+      "title": "Senior people on the project",
+      "text": "The architects you meet are the ones who do the work, with no junior-heavy pyramid."
+    },
+    {
+      "title": "Both major stacks",
+      "text": "Java/Spring Boot and .NET/C#, with Angular front ends, so most client estates are covered."
+    },
+    {
+      "title": "AI built for regulated settings",
+      "text": "RAG and MCP solutions designed with secret redaction, prompt-injection guards, citations and read-only tools.",
+      "verify": "Plan says accelerators are 'working' but lists RAG/MCP accelerator v1 for Q2 2027. Confirm before publishing."
+    },
+    {
+      "title": "Quality first",
+      "text": "Automated tests, CI/CD and documentation on every engagement, so systems are easier to maintain after handover."
+    }
+  ],
+  "values": [
+    {
+      "title": "Engineering excellence",
+      "text": "Tested, documented, production-ready work."
+    },
+    {
+      "title": "Security by design",
+      "text": "Least privilege, secret protection and compliance from day one."
+    },
+    {
+      "title": "Transparency",
+      "text": "Clear estimates, weekly status reports and no surprises."
+    },
+    {
+      "title": "Knowledge transfer",
+      "text": "Your team should be able to run what we build."
+    }
+  ],
+  "sectors": [
+    {
+      "id": "financial-services",
+      "name": "Financial Services",
+      "includes": "Wealth management and banking-related platforms",
+      "helpWith": [
+        "Modernizing legacy Java and .NET applications",
+        "Secure APIs and integration",
+        "Cloud migration on Azure or AWS"
+      ],
+      "standards": [],
+      "todo": "Add sector-specific detail and any real compliance experience (e.g. PCI DSS) only if true."
+    },
+    {
+      "id": "insurance",
+      "name": "Insurance",
+      "helpWith": [
+        "Moving off Struts/JSP, ASP.NET Web Forms and WCF platforms",
+        "API-first integration with legacy databases and SOAP services",
+        "Responsible AI adoption with guardrails"
+      ],
+      "standards": [],
+      "todo": "Add sector-specific detail."
+    },
+    {
+      "id": "healthcare",
+      "name": "Healthcare",
+      "helpWith": [
+        "Improving reliability of business-critical applications",
+        "Secure integration across systems",
+        "AI adoption with data protection built in"
+      ],
+      "standards": [],
+      "todo": "Add HIPAA or HL7/FHIR only if the team has real experience."
+    }
+  ],
+  "frameworksWeUse": [
+    "OWASP Top 10 (web, API and LLM)",
+    "OAuth2 / OIDC",
+    "NIST AI Risk Management Framework"
+  ],
+  "services": [
+    {
+      "id": "application-modernization",
+      "name": "Application Modernization",
+      "summary": "Move Struts/JSP, ASP.NET Web Forms, WCF and iBATIS/ADO.NET applications to Spring Boot or ASP.NET Core microservices with Angular front ends.",
+      "stack": [
+        "Spring Boot 3/4",
+        ".NET 8",
+        "Angular"
+      ]
+    },
+    {
+      "id": "cloud-migration",
+      "name": "Cloud Migration & Architecture",
+      "summary": "Azure and AWS readiness assessments, landing zones, containerization, infrastructure as code and cost optimization.",
+      "stack": [
+        "Docker",
+        "AKS",
+        "Fargate",
+        "Container Apps",
+        "Bicep",
+        "Terraform"
+      ]
+    },
+    {
+      "id": "api-integration",
+      "name": "API & Integration Engineering",
+      "summary": "REST/OpenAPI design, API gateways, backend-for-frontend services, legacy SOAP and database integration, and event messaging.",
+      "stack": [
+        "Azure API Management",
+        "AWS API Gateway",
+        "Service Bus",
+        "MQ"
+      ]
+    },
+    {
+      "id": "ai-engineering",
+      "name": "AI Engineering & Copilot Enablement",
+      "summary": "RAG knowledge bases, MCP servers for GitHub Copilot, Azure OpenAI and Claude assistants, LLM security guardrails and developer productivity rollouts.",
+      "stack": [
+        "RAG",
+        "MCP",
+        "GitHub Copilot",
+        "Azure OpenAI",
+        "Claude"
+      ]
+    },
+    {
+      "id": "quality-engineering",
+      "name": "Quality Engineering & Test Automation",
+      "summary": "UI, API and performance test frameworks, with quality gates built into CI/CD.",
+      "stack": [
+        "Selenium",
+        "Playwright",
+        "Cypress",
+        "Karate",
+        "REST Assured",
+        "SpecFlow",
+        "Gatling"
+      ]
+    },
+    {
+      "id": "devops-cicd",
+      "name": "DevOps & CI/CD",
+      "summary": "Pipelines, branching strategy, automated deployment and rollback, and code-quality gates.",
+      "stack": [
+        "Azure DevOps",
+        "GitHub Actions",
+        "Jenkins",
+        "SonarQube"
+      ],
+      "isNew": true
+    },
+    {
+      "id": "security-identity",
+      "name": "Security & Identity",
+      "summary": "OWASP vulnerability remediation, OAuth2/OIDC, Microsoft Entra ID SSO and MFA, and secrets management.",
+      "stack": [
+        "Entra ID",
+        "Key Vault",
+        "CyberArk"
+      ]
+    },
+    {
+      "id": "managed-services",
+      "name": "Managed Services & Support",
+      "summary": "Monthly retainers for application support, enhancements, monitoring and upgrades after go-live.",
+      "isNew": true
+    },
+    {
+      "id": "ai-training",
+      "name": "IT Training on AI",
+      "summary": "Instructor-led workshops and bootcamps that teach your teams to use and build with AI tools safely, on-site or virtual, with hands-on labs.",
+      "isNew": true
+    }
+  ],
+  "process": [
+    {
+      "step": "Discover",
+      "text": "A free 1-hour consultation, then a paid assessment or a statement of work."
+    },
+    {
+      "step": "Plan",
+      "text": "Agree scope, acceptance criteria, team, schedule and risks with your stakeholders."
+    },
+    {
+      "step": "Deliver",
+      "text": "Two-week Agile sprints with demos and weekly status reports. Test automation and CI/CD from sprint one."
+    },
+    {
+      "step": "Assure",
+      "text": "Code review, automated test coverage of at least 80%, security scans, and design and runbook documentation."
+    },
+    {
+      "step": "Transition",
+      "text": "Knowledge-transfer sessions, handover documents and hypercare support, then an optional support retainer."
+    }
+  ],
+  "engagements": [
+    {
+      "name": "Modernization Assessment",
+      "duration": "3 weeks",
+      "deliverables": [
+        "Application inventory",
+        "Architecture review",
+        "Target design",
+        "Phased roadmap",
+        "Cost estimate"
+      ]
+    },
+    {
+      "name": "Cloud Readiness Assessment",
+      "duration": "2-3 weeks",
+      "deliverables": [
+        "Workload analysis",
+        "Azure/AWS target architecture",
+        "Migration waves",
+        "Cost model (TCO)"
+      ]
+    },
+    {
+      "name": "AI Copilot Knowledge Base Pilot (RAG + MCP)",
+      "duration": "4 weeks",
+      "deliverables": [
+        "Indexed code and documents",
+        "MCP server for GitHub Copilot",
+        "Security controls",
+        "Usage guide"
+      ]
+    },
+    {
+      "name": "Test Automation Quick Start",
+      "duration": "4 weeks",
+      "deliverables": [
+        "UI/API framework",
+        "First 50 automated tests",
+        "CI/CD integration",
+        "Team training"
+      ]
+    },
+    {
+      "name": "API Security & Quality Review",
+      "duration": "2 weeks",
+      "deliverables": [
+        "OWASP API Top 10 review",
+        "Findings report",
+        "Fix plan"
+      ]
+    }
+  ],
+  "training": {
+    "heading": "AI training for IT teams",
+    "intro": "Hands-on programs that teach IT professionals to design, build, test, secure and run AI-powered applications. Every lab mirrors real client work.",
+    "tracks": [
+      {
+        "name": "AI Foundations for IT",
+        "audience": "All IT staff: developers, QA, business analysts, support, project managers",
+        "outcome": "Understand AI, LLMs, prompts and risks, and how AI fits into day-to-day work."
+      },
+      {
+        "name": "AI-Assisted Developer",
+        "audience": "Java, .NET, Angular and full-stack developers",
+        "outcome": "Use GitHub Copilot and prompt engineering to code, refactor and document faster."
+      },
+      {
+        "name": "AI Engineer",
+        "audience": "Senior developers, architects, data engineers",
+        "outcome": "Build production RAG, agents and MCP servers, then evaluate, secure and deploy them."
+      },
+      {
+        "name": "AI for Quality Engineering",
+        "audience": "QA engineers, SDETs, test leads",
+        "outcome": "Generate and maintain tests with AI, and test LLM applications."
+      },
+      {
+        "name": "AI Security & Governance",
+        "audience": "Security, risk, compliance and architecture teams",
+        "outcome": "Apply the OWASP Top 10 for LLM applications, data protection and the NIST AI Risk Management Framework."
+      },
+      {
+        "name": "AI for Leaders",
+        "audience": "CIOs, IT directors, product and business leaders",
+        "outcome": "Choose AI use cases, set governance and plan adoption."
+      }
+    ],
+    "programs": [
+      {
+        "name": "AI Foundations for IT",
+        "format": "1 day, corporate, up to 20 people"
+      },
+      {
+        "name": "AI-Assisted Developer",
+        "format": "1 day, corporate, up to 15 people"
+      },
+      {
+        "name": "AI Engineer Bootcamp",
+        "format": "3 days, corporate, up to 12 people"
+      },
+      {
+        "name": "AI Engineer Bootcamp with capstone",
+        "format": "5 days, corporate, up to 12 people"
+      },
+      {
+        "name": "AI for Quality Engineering",
+        "format": "2 days, corporate, up to 15 people"
+      },
+      {
+        "name": "AI Security & Governance",
+        "format": "1 day, corporate, up to 15 people"
+      },
+      {
+        "name": "AI for Leaders",
+        "format": "Half day"
+      }
+    ],
+    "deliveredAs": [
+      "Corporate on-site or virtual training, tailored to your stack",
+      "Bootcamps",
+      "Train-the-trainer"
+    ],
+    "plannedNotYetAvailable": [
+      {
+        "item": "Public AI Engineer cohorts (6-week, live online)",
+        "status": "planned",
+        "target": "2028"
+      },
+      {
+        "item": "Self-paced online AI Engineer course",
+        "status": "planned",
+        "target": "2029"
+      },
+      {
+        "item": "CloudBridge Certified AI Engineer certificate and digital badge",
+        "status": "planned",
+        "target": "Q3 2027"
+      }
+    ],
+    "curriculumModules": [
+      "AI and LLM fundamentals",
+      "Prompt engineering",
+      "AI-assisted development",
+      "Retrieval-augmented generation (RAG)",
+      "Agents, tools and MCP",
+      "Evaluation and testing of AI",
+      "AI security and responsible AI",
+      "Deploying AI on the cloud",
+      "LLMOps and monitoring",
+      "Capstone project"
+    ]
+  },
+  "journeys": [
+    {
+      "label": "We have legacy applications to modernize",
+      "recommended": [
+        "application-modernization",
+        "api-integration"
+      ],
+      "firstStep": "Modernization Assessment"
+    },
+    {
+      "label": "We're moving to the cloud",
+      "recommended": [
+        "cloud-migration",
+        "security-identity"
+      ],
+      "firstStep": "Cloud Readiness Assessment"
+    },
+    {
+      "label": "We want to adopt AI with guardrails",
+      "recommended": [
+        "ai-engineering",
+        "ai-training"
+      ],
+      "firstStep": "AI Copilot Knowledge Base Pilot"
+    }
+  ],
+  "leadership": [
+    {
+      "name": "TODO: founder's real name",
+      "role": "Founder & Principal Architect",
+      "bio": "25+ years in enterprise architecture, full-stack development and test automation across insurance, financial services, banking, healthcare and aviation.",
+      "photo": "TODO",
+      "hideUntilFilled": true
+    },
+    {
+      "name": "Nikki Majernik",
+      "role": "CEO, CloudBridge Technology Consulting",
+      "photo": "/team/nikki-majernik.jpg",
+      "roleConfirmed": true,
+      "bio": [
+        "With 20 years of specialized experience, she brings extensive expertise in full-cycle project management, workforce solutions, and turnkey service delivery. Her background includes developing and supporting comprehensive staffing strategies designed to meet complex project demands, from initial planning and resource identification through execution and successful project completion.",
+        "She specializes in delivering customized project staffing solutions and turnkey services through Statements of Work (SOW) and full-cycle staffing engagements. Her approach focuses on understanding each client's unique requirements, identifying the right talent, and providing the resources and expertise necessary to keep projects moving forward efficiently."
+      ],
+      "mission": "Deliver the talent, expertise, and project support organizations need to achieve their objectives.",
+      "note": "Bio is shown as supplied. Staffing is not listed as a service in the business plan; the client can decide later whether to add it or trim the bio."
+    }
+  ],
+  "doNotPublish": [
+    "Revenue projections",
+    "Funding request and startup capital",
+    "Pricing, rates and margins",
+    "Competitor comparison table",
+    "Hiring and staffing plan",
+    "Internal risks and milestones",
+    "SOC 2 readiness plan",
+    "Marketing and partner strategy"
+  ]
+}
