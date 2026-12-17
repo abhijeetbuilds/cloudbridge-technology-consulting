@@ -2,21 +2,23 @@
 
 :root {
   --bg: #060606;
-  --bg-alt: #0d0c0a;
-  --surface: #14130e;
-  --text: #faf9f9;
-  --text-soft: #b9b0a6;
+  --obsidian: #090a0c;
+  --graphite: #14171b;
+  --bg-alt: #090a0c;
+  --surface: #14171b;
+  --text: #f5f3ef;
+  --text-soft: #a6a6a6;
   --accent: #d8c3a5;
   --line: rgba(255, 255, 255, 0.1);
   --card: rgba(255, 255, 255, 0.04);
-  --card-border: rgba(255, 255, 255, 0.08);
+  --card-border: rgba(255, 255, 255, 0.1);
 
   --color-background: var(--bg);
   --color-foreground: var(--text);
   --color-surface: var(--surface);
-  --color-nav: rgba(10, 9, 8, 0.55);
+  --color-nav: rgba(9, 10, 12, 0.72);
   --color-text-muted: var(--text-soft);
-  --color-text-subtle: #918980;
+  --color-text-subtle: #8c8c8c;
 
   /* Spacing scale */
   --space-1: 0.25rem;
@@ -40,6 +42,10 @@
   --color-text-soft: var(--text-soft);
   --color-accent: var(--accent);
   --color-line: var(--line);
+  --color-obsidian: #090a0c;
+  --color-graphite: #14171b;
+  --color-champagne: #d8c3a5;
+  --color-warm-white: #f5f3ef;
   --color-background: var(--color-background);
   --color-foreground: var(--color-foreground);
   --color-nav: var(--color-nav);
@@ -75,9 +81,9 @@ body {
   --text: #14110d;
   --text-soft: #5a5249;
   --accent: #7a5f2e;
-  --line: rgba(20, 17, 13, 0.1);
+  --line: rgba(20, 17, 13, 0.11);
   --card: #ffffff;
-  --card-border: rgba(20, 17, 13, 0.1);
+  --card-border: rgba(20, 17, 13, 0.11);
 }
 
 section[aria-label="Ask CloudBridge"] {
@@ -127,13 +133,15 @@ section[aria-label="Ask CloudBridge"] button:hover {
   color: #14110d !important;
 }
 
-h1,
-h2,
-h3 {
-  font-family: var(--font-instrument-serif), serif;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  word-spacing: 0.05em;
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-instrument-serif), serif;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    word-spacing: 0.04em;
+  }
 }
 
 main > section + section {
@@ -159,7 +167,9 @@ main > section + section::before {
 
 a,
 button,
-input {
+input,
+select,
+textarea {
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -174,11 +184,11 @@ input {
 }
 
 .glass-surface {
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(13, 12, 10, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(9, 10, 12, 0.84);
   box-shadow:
-    0 12px 40px rgba(0, 0, 0, 0.28),
-    inset 0 1px rgba(255, 255, 255, 0.05);
+    0 14px 42px rgba(0, 0, 0, 0.34),
+    inset 0 1px rgba(216, 195, 165, 0.08);
   -webkit-backdrop-filter: blur(18px) saturate(125%);
   backdrop-filter: blur(18px) saturate(125%);
 }
@@ -193,7 +203,7 @@ input {
 
 @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   .glass-surface {
-    background: rgba(13, 12, 10, 0.96);
+    background: rgba(9, 10, 12, 0.96);
   }
 
   .glass-surface-light {
@@ -247,10 +257,10 @@ input {
 
 .glass-card-dark {
   background:
-    linear-gradient(140deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)),
-    rgba(255, 255, 255, 0.02);
+    linear-gradient(140deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015)),
+    rgba(20, 23, 27, 0.72);
   box-shadow:
-    0 14px 36px rgba(0, 0, 0, 0.24),
+    0 14px 36px rgba(0, 0, 0, 0.26),
     inset 0 1px rgba(255, 255, 255, 0.06);
   -webkit-backdrop-filter: blur(14px) saturate(118%);
   backdrop-filter: blur(14px) saturate(118%);
@@ -258,11 +268,11 @@ input {
 
 .glass-card-light {
   background:
-    linear-gradient(140deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.58)),
-    rgba(255, 255, 255, 0.62);
+    linear-gradient(140deg, rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.62)),
+    rgba(255, 255, 255, 0.68);
   box-shadow:
-    0 12px 34px rgba(20, 17, 13, 0.08),
-    inset 0 1px rgba(255, 255, 255, 0.8);
+    0 12px 34px rgba(20, 17, 13, 0.07),
+    inset 0 1px rgba(255, 255, 255, 0.85);
   -webkit-backdrop-filter: blur(12px) saturate(112%);
   backdrop-filter: blur(12px) saturate(112%);
 }
@@ -274,6 +284,48 @@ input {
   100% {
     transform: scale(1.04) translate3d(-1.5%, 1%, 0);
   }
+}
+
+@keyframes border-beam-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes frame-scan {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.55;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(200%, 0, 0);
+    opacity: 0;
+  }
+}
+
+.border-beam-rotator {
+  animation: border-beam-spin var(--beam-duration, 11s) linear infinite;
+}
+
+.frame-scan-line {
+  animation: frame-scan var(--scan-duration, 6.5s) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.perspective-stage {
+  perspective: 1100px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
 }
 
 [data-spotlight] {
@@ -292,8 +344,8 @@ input {
   border-radius: inherit;
   background: radial-gradient(
     220px circle at var(--mx) var(--my),
-    rgba(122, 95, 46, 0.1),
-    rgba(122, 95, 46, 0) 72%
+    rgba(216, 195, 165, 0.11),
+    rgba(216, 195, 165, 0) 72%
   );
   opacity: var(--spotlight-opacity);
   transition: opacity 180ms ease-out;
@@ -309,8 +361,8 @@ input {
   padding: 1px;
   background: radial-gradient(
     210px circle at var(--mx) var(--my),
-    rgba(122, 95, 46, 0.5),
-    rgba(122, 95, 46, 0.04) 40%,
+    rgba(216, 195, 165, 0.45),
+    rgba(122, 95, 46, 0.06) 40%,
     rgba(122, 95, 46, 0) 75%
   );
   opacity: var(--spotlight-opacity);
@@ -324,13 +376,13 @@ input {
   mask-composite: exclude;
 }
 
-[data-spotlight] > * {
+[data-spotlight] > :not([data-frame-overlay]) {
   position: relative;
   z-index: 2;
 }
 
 .tech-marquee-track {
-  animation: tech-marquee 46s linear infinite;
+  animation: tech-marquee 42s linear infinite;
 }
 
 .tech-marquee:hover .tech-marquee-track,
@@ -354,15 +406,11 @@ input {
     scroll-behavior: auto;
   }
 
-  .tech-marquee-track {
-    animation: none;
-  }
-
-  .hero-ambient {
-    animation: none;
-  }
-
-  .motion-dot-pattern {
+  .tech-marquee-track,
+  .hero-ambient,
+  .motion-dot-pattern,
+  .border-beam-rotator,
+  .frame-scan-line {
     animation: none;
   }
 }

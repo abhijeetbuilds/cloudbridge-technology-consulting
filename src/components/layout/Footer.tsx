@@ -1,4 +1,5 @@
 import { Mail, MapPin, Phone } from "lucide-react";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { connection } from "next/server";
 import { SHOW_INSIGHTS, SITE_CONTACT } from "@/config/site";
@@ -8,15 +9,18 @@ import { siteContent } from "@/data/siteContent";
 const footerSections = [
   {
     title: "Services",
-    links: services.map((service) => ({ label: service.name, href: `/services/${service.id}` })),
+    links: services.map((service) => ({
+      label: service.name,
+      href: `/services/${service.id}`,
+    })),
   },
   {
     title: "Company",
     links: [
-      { label: "Sectors", href: "#sectors" },
-      { label: "About", href: "#about" },
-      { label: "Training", href: "#training" },
-      { label: "Contact", href: "#contact" },
+      { label: "Sectors", href: "/#sectors" },
+      { label: "About", href: "/#about" },
+      { label: "Training", href: "/#training" },
+      { label: "Contact", href: "/#contact" },
     ],
   },
 ];
@@ -30,7 +34,10 @@ export async function Footer() {
           key: "email",
           icon: Mail,
           content: (
-            <a href={`mailto:${SITE_CONTACT.email}`} className="rounded-sm transition-colors hover:text-accent">
+            <a
+              href={`mailto:${SITE_CONTACT.email}`}
+              className="rounded-sm transition-colors hover:text-[#d8c3a5]"
+            >
               {SITE_CONTACT.email}
             </a>
           ),
@@ -41,14 +48,21 @@ export async function Footer() {
           key: "phone",
           icon: Phone,
           content: (
-            <a href={`tel:${SITE_CONTACT.phone}`} className="rounded-sm transition-colors hover:text-accent">
+            <a
+              href={`tel:${SITE_CONTACT.phone}`}
+              className="rounded-sm transition-colors hover:text-[#d8c3a5]"
+            >
               {SITE_CONTACT.phone}
             </a>
           ),
         }
       : null,
     SITE_CONTACT.address
-      ? { key: "address", icon: MapPin, content: <span>{SITE_CONTACT.address}</span> }
+      ? {
+          key: "address",
+          icon: MapPin,
+          content: <span>{SITE_CONTACT.address}</span>,
+        }
       : null,
   ].filter(Boolean) as Array<{
     key: string;
@@ -96,7 +110,7 @@ export async function Footer() {
           links: SHOW_INSIGHTS
             ? [
                 ...section.links.filter((link) => link.label !== "Contact"),
-                { label: "Insights", href: "#insights" },
+                { label: "Insights", href: "/#insights" },
                 ...section.links.filter((link) => link.label === "Contact"),
               ]
             : section.links,
@@ -104,44 +118,44 @@ export async function Footer() {
   );
 
   return (
-    <footer data-nav-theme="dark" className="relative z-20 border-t border-white/10 bg-black">
+    <footer data-nav-theme="dark" className="relative z-20 border-t border-white/10 bg-[#060606]">
       <div className="mx-auto w-full max-w-[1200px] px-4 pb-14 pt-14 sm:px-6 lg:px-12 lg:pb-16 lg:pt-16">
         <div className="grid grid-cols-1 items-start gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
           <section aria-labelledby="footer-company-heading" className="pt-1">
-            <a
-              href="#top"
+            <Link
+              href="/#top"
               className="inline-flex items-center gap-3 rounded-sm"
               aria-label="CloudBridge home"
             >
               <span
                 aria-hidden="true"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[0.65rem] font-semibold text-accent"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#d8c3a5]/35 bg-[#14171b] text-[0.65rem] font-semibold text-[#d8c3a5]"
               >
                 CB
               </span>
-              <span id="footer-company-heading" className="text-lg font-semibold text-white">
+              <span id="footer-company-heading" className="text-lg font-semibold text-[#f5f3ef]">
                 CloudBridge
               </span>
-            </a>
-            <p className="mt-5 max-w-xs text-sm leading-[1.6] text-text-soft">
+            </Link>
+            <p className="mt-5 max-w-xs text-sm leading-[1.6] text-[#a6a6a6]">
               {siteContent.site.description}
             </p>
           </section>
 
           {sections.map((section) => (
             <section key={section.title} className="pt-1">
-              <h2 className="mb-4 font-sans text-[12px] font-medium uppercase tracking-[0.14em] text-accent">
+              <h2 className="mb-4 font-sans text-[12px] font-medium uppercase tracking-[0.14em] text-[#d8c3a5]">
                 {section.title}
               </h2>
               <ul className="space-y-3">
                 {section.links.map((link) => (
                   <li key={link.label}>
-                    <a
+                    <Link
                       href={link.href}
-                      className="rounded-sm text-sm text-text-soft transition-colors hover:text-accent"
+                      className="rounded-sm text-sm text-[#a6a6a6] transition-colors hover:text-[#d8c3a5]"
                     >
                       {link.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -151,26 +165,26 @@ export async function Footer() {
           <section aria-labelledby="footer-contact-heading" className="pt-1">
             <h2
               id="footer-contact-heading"
-              className="mb-4 font-sans text-[12px] font-medium uppercase tracking-[0.14em] text-accent"
+              className="mb-4 font-sans text-[12px] font-medium uppercase tracking-[0.14em] text-[#d8c3a5]"
             >
               Contact
             </h2>
             {contactItems.length > 0 ? (
-              <address className="space-y-3 text-sm not-italic text-text-soft">
+              <address className="space-y-3 text-sm not-italic text-[#a6a6a6]">
                 {contactItems.map((item) => {
                   const Icon = item.icon;
                   return (
                     <p key={item.key} className="flex items-start gap-3">
-                      <Icon className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                      <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[#d8c3a5]" aria-hidden="true" />
                       {item.content}
                     </p>
                   );
                 })}
               </address>
             ) : (
-              <a href="#contact" className="rounded-sm text-sm text-text-soft transition-colors hover:text-accent">
+              <Link href="/#contact" className="rounded-sm text-sm text-[#a6a6a6] transition-colors hover:text-[#d8c3a5]">
                 Contact us
-              </a>
+              </Link>
             )}
 
             {socialItems.length > 0 ? (
@@ -182,7 +196,7 @@ export async function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={item.label}
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-text-soft transition-colors hover:border-accent/50 hover:text-accent"
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[#a6a6a6] transition-colors hover:border-[#d8c3a5]/50 hover:text-[#d8c3a5]"
                   >
                     {item.icon}
                   </a>
@@ -192,25 +206,25 @@ export async function Footer() {
           </section>
         </div>
 
-        <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-[#918980] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-[#a6a6a6] sm:flex-row sm:items-center sm:justify-between">
           <p>© {copyrightYear} CloudBridge Technology Consulting. All rights reserved.</p>
           <nav aria-label="Legal navigation">
             <ul className="flex gap-5">
               <li>
-                <a
+                <Link
                   href="/privacy"
-                  className="rounded-sm transition-colors hover:text-accent"
+                  className="rounded-sm transition-colors hover:text-[#d8c3a5]"
                 >
                   Privacy
-                </a>
+                </Link>
               </li>
               <li>
-                <a
+                <Link
                   href="/terms"
-                  className="rounded-sm transition-colors hover:text-accent"
+                  className="rounded-sm transition-colors hover:text-[#d8c3a5]"
                 >
                   Terms
-                </a>
+                </Link>
               </li>
             </ul>
           </nav>

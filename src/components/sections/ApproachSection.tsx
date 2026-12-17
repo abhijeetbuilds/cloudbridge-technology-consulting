@@ -4,6 +4,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import { useRef } from "react";
 import type { MotionValue } from "framer-motion";
 import { HeadingReveal } from "@/components/sections/HeadingReveal";
+import { MovingFrame } from "@/components/ui/MovingFrame";
 import { processSteps } from "@/data/process";
 
 const steps = processSteps;
@@ -19,33 +20,50 @@ type StepItemProps = {
 
 function StepItem({ index, title, description, progress, reducedMotion }: StepItemProps) {
   const threshold = thresholds[index];
-  const circleFillOpacity = useTransform(progress, (value) => (value >= threshold ? 1 : 0.08));
+  const circleFillOpacity = useTransform(progress, (value) => (value >= threshold ? 1 : 0.12));
   const textOpacity = useTransform(progress, (value) => (value >= threshold ? 1 : 0.4));
+  const cardLift = useTransform(progress, (value) => (value >= threshold ? -4 : 0));
 
   return (
     <li className="relative grid grid-cols-[3rem_1fr] gap-4 md:block">
       <motion.span
-        className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-[rgba(20,17,13,0.20)] font-serif text-xl shadow-[0_0_24px_rgba(20,17,13,0.08)] md:mx-auto"
+        className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-[rgba(20,17,13,0.22)] font-serif text-xl shadow-[0_0_24px_rgba(20,17,13,0.08)] md:mx-auto"
         style={
           reducedMotion
-            ? { backgroundColor: "rgba(122,95,46,1)", color: "#14110d" }
+            ? { backgroundColor: "rgba(122,95,46,1)", color: "#faf9f7" }
             : {
                 backgroundColor: "rgba(122,95,46,1)",
                 opacity: circleFillOpacity,
-                color: "#14110d",
+                color: "#faf9f7",
               }
         }
       >
         {String(index + 1).padStart(2, "0")}
       </motion.span>
 
-      <motion.article
-        className="border-t border-[rgba(20,17,13,0.14)] pt-6 md:mt-7"
-        style={reducedMotion ? { opacity: 1 } : { opacity: textOpacity }}
+      <motion.div
+        style={
+          reducedMotion
+            ? { opacity: 1 }
+            : { opacity: textOpacity, y: cardLift }
+        }
+        className="md:mt-7"
       >
-        <h3 className="text-3xl text-text">{title}</h3>
-        <p className="mt-3 text-sm leading-7 text-text-soft">{description}</p>
-      </motion.article>
+        <MovingFrame
+          tone="light"
+          tilt3d
+          maxTilt={2.2}
+          showBeam={false}
+          showBrackets
+          spotlight
+          innerClassName="bg-white/85 p-5 sm:p-6"
+        >
+          <article>
+            <h3 className="text-3xl text-[#14110d]">{title}</h3>
+            <p className="mt-3 text-sm leading-7 text-[#5a5249]">{description}</p>
+          </article>
+        </MovingFrame>
+      </motion.div>
     </li>
   );
 }
@@ -65,13 +83,15 @@ export function ApproachSection() {
       id="approach"
       aria-labelledby="approach-heading"
       data-nav-theme="light"
-      className="scroll-mt-28 border-y border-[rgba(20,17,13,0.10)] bg-bg py-28 sm:py-32 lg:py-36"
+      className="scroll-mt-28 border-y border-[rgba(20,17,13,0.10)] bg-[#faf9f7] py-28 sm:py-32 lg:py-36"
     >
       <div className="mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-12">
         <div className="max-w-3xl">
-          <p className="mb-5 text-xs font-medium uppercase tracking-[0.28em] text-accent">Our approach</p>
+          <p className="mb-5 text-xs font-medium uppercase tracking-[0.28em] text-[#7a5f2e]">
+            Our approach
+          </p>
           <HeadingReveal>
-            <h2 id="approach-heading" className="text-4xl text-text sm:text-5xl lg:text-6xl">
+            <h2 id="approach-heading" className="text-4xl text-[#14110d] [text-wrap:balance] sm:text-5xl lg:text-6xl">
               How we work
             </h2>
           </HeadingReveal>
@@ -84,7 +104,7 @@ export function ApproachSection() {
           />
           <motion.div
             aria-hidden="true"
-            className="absolute bottom-[-8px] left-6 top-6 w-px bg-accent md:hidden"
+            className="absolute bottom-[-8px] left-6 top-6 w-px bg-[#7a5f2e] md:hidden"
             style={
               reducedMotion
                 ? { scaleY: 1, transformOrigin: "top" }
@@ -96,7 +116,7 @@ export function ApproachSection() {
           />
           <motion.div
             aria-hidden="true"
-            className="absolute bottom-auto left-[10%] right-[10%] top-6 hidden h-px bg-accent md:block"
+            className="absolute bottom-auto left-[10%] right-[10%] top-6 hidden h-px bg-[#7a5f2e] md:block"
             style={
               reducedMotion
                 ? { scaleX: 1, transformOrigin: "left" }
@@ -107,7 +127,7 @@ export function ApproachSection() {
             }
           />
 
-          <ol className="grid grid-cols-1 gap-7 md:grid-cols-5 md:gap-4">
+          <ol className="grid grid-cols-1 gap-6 md:grid-cols-5 md:gap-4">
             {steps.map((step, index) => (
               <StepItem
                 key={step.title}

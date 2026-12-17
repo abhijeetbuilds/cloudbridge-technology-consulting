@@ -1,9 +1,10 @@
 "use client";
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
-import { RevealOnScroll } from "@/components/sections/RevealOnScroll";
+import { BlurFade } from "@/components/effects/BlurFade";
 import { MagneticButton } from "@/components/interactive/Magnetic";
 import { HeadingReveal } from "@/components/sections/HeadingReveal";
+import { MovingFrame } from "@/components/ui/MovingFrame";
 
 type NeedOption =
   | "modernization-assessment"
@@ -42,6 +43,8 @@ const needs = [
   { value: "training", label: "Training" },
   { value: "other", label: "Other" },
 ] as const;
+
+const validNeedValues = new Set<string>(needs.map((item) => item.value));
 
 const MAX_NAME_LENGTH = 100;
 const MAX_EMAIL_LENGTH = 160;
@@ -117,6 +120,18 @@ export function ContactSection() {
     return () => window.removeEventListener("contact:prefill-context", handler);
   }, []);
 
+  useEffect(() => {
+    const param = new URLSearchParams(window.location.search).get("need");
+    if (!param || !validNeedValues.has(param)) {
+      return;
+    }
+
+    const frame = window.requestAnimationFrame(() => {
+      setForm((current) => ({ ...current, need: param as NeedOption }));
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
   const messageLength = useMemo(() => form.message.length, [form.message.length]);
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -160,167 +175,202 @@ export function ContactSection() {
       id="contact"
       aria-labelledby="contact-heading"
       data-nav-theme="light"
-      className="scroll-mt-28 bg-bg py-24 sm:py-28 lg:py-32"
+      className="scroll-mt-28 bg-[#faf9f7] py-24 sm:py-28 lg:py-32"
     >
       <div className="mx-auto grid w-full max-w-[1320px] grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:gap-20 lg:px-12">
         <div className="max-w-xl lg:sticky lg:top-28 lg:self-start">
-          <p className="mb-5 text-xs font-medium uppercase tracking-[0.28em] text-accent">Contact</p>
+          <p className="mb-5 text-xs font-medium uppercase tracking-[0.28em] text-[#7a5f2e]">
+            Contact
+          </p>
           <HeadingReveal>
-            <h2 id="contact-heading" className="text-5xl leading-[0.98] text-text sm:text-6xl">
+            <h2 id="contact-heading" className="text-5xl leading-[0.98] text-[#14110d] [text-wrap:balance] sm:text-6xl">
               Tell us what you need
             </h2>
           </HeadingReveal>
         </div>
 
-        <RevealOnScroll>
-          <form
-            noValidate
-            onSubmit={onSubmit}
-            data-spotlight
-            className="border-y border-[rgba(20,17,13,0.14)] bg-transparent py-8 sm:py-10"
+        <BlurFade>
+          <MovingFrame
+            tone="light"
+            tilt3d={false}
+            showBeam={false}
+            showBrackets
+            spotlight
+            innerClassName="bg-white/80 px-6 py-8 sm:px-9 sm:py-10"
           >
-            <div className="grid gap-5 sm:grid-cols-2">
-              <div>
-                <label htmlFor="contact-name" className="text-sm font-medium text-text-soft">
-                  Name
-                </label>
-                <input
-                  id="contact-name"
-                  name="name"
-                  type="text"
-                  maxLength={MAX_NAME_LENGTH}
-                  required
-                  suppressHydrationWarning
-                  value={form.name}
-                  onChange={(event) => setForm((current) => ({ ...current, name: event.target.value }))}
-                  className="mt-2 h-12 w-full border-0 border-b border-[rgba(20,17,13,0.22)] bg-transparent px-0 text-sm text-text placeholder:text-text-soft/70 focus:border-accent"
-                />
-                {errors.name ? <p className="mt-2 text-xs text-[#f4b4b4]">{errors.name}</p> : null}
+            <form noValidate onSubmit={onSubmit}>
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="contact-name" className="text-sm font-medium text-[#5a5249]">
+                    Name
+                  </label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    maxLength={MAX_NAME_LENGTH}
+                    required
+                    suppressHydrationWarning
+                    value={form.name}
+                    onChange={(event) =>
+                      setForm((current) => ({ ...current, name: event.target.value }))
+                    }
+                    className="mt-2 h-12 w-full rounded-sm border-0 border-b border-[rgba(20,17,13,0.22)] bg-transparent px-1 text-sm text-[#14110d] placeholder:text-[#5a5249]/70 focus:border-[#7a5f2e]"
+                  />
+                  {errors.name ? (
+                    <p className="mt-2 text-xs font-medium text-[#9f1239]">{errors.name}</p>
+                  ) : null}
+                </div>
+
+                <div>
+                  <label htmlFor="contact-work-email" className="text-sm font-medium text-[#5a5249]">
+                    Work email
+                  </label>
+                  <input
+                    id="contact-work-email"
+                    name="workEmail"
+                    type="email"
+                    maxLength={MAX_EMAIL_LENGTH}
+                    required
+                    suppressHydrationWarning
+                    value={form.workEmail}
+                    onChange={(event) =>
+                      setForm((current) => ({ ...current, workEmail: event.target.value }))
+                    }
+                    className="mt-2 h-12 w-full rounded-sm border-0 border-b border-[rgba(20,17,13,0.22)] bg-transparent px-1 text-sm text-[#14110d] placeholder:text-[#5a5249]/70 focus:border-[#7a5f2e]"
+                  />
+                  {errors.workEmail ? (
+                    <p className="mt-2 text-xs font-medium text-[#9f1239]">{errors.workEmail}</p>
+                  ) : null}
+                </div>
+
+                <div>
+                  <label htmlFor="contact-company" className="text-sm font-medium text-[#5a5249]">
+                    Company
+                  </label>
+                  <input
+                    id="contact-company"
+                    name="company"
+                    type="text"
+                    maxLength={MAX_COMPANY_LENGTH}
+                    required
+                    suppressHydrationWarning
+                    value={form.company}
+                    onChange={(event) =>
+                      setForm((current) => ({ ...current, company: event.target.value }))
+                    }
+                    className="mt-2 h-12 w-full rounded-sm border-0 border-b border-[rgba(20,17,13,0.22)] bg-transparent px-1 text-sm text-[#14110d] placeholder:text-[#5a5249]/70 focus:border-[#7a5f2e]"
+                  />
+                  {errors.company ? (
+                    <p className="mt-2 text-xs font-medium text-[#9f1239]">{errors.company}</p>
+                  ) : null}
+                </div>
+
+                <div>
+                  <label htmlFor="contact-need" className="text-sm font-medium text-[#5a5249]">
+                    What do you need?
+                  </label>
+                  <select
+                    id="contact-need"
+                    name="need"
+                    required
+                    suppressHydrationWarning
+                    value={form.need}
+                    onChange={(event) =>
+                      setForm((current) => ({
+                        ...current,
+                        need: event.target.value as NeedOption,
+                      }))
+                    }
+                    className="mt-2 h-12 w-full rounded-sm border-0 border-b border-[rgba(20,17,13,0.22)] bg-transparent px-1 text-sm text-[#14110d] focus:border-[#7a5f2e]"
+                  >
+                    {needs.map((need) => (
+                      <option key={need.value} value={need.value}>
+                        {need.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
 
-              <div>
-                <label htmlFor="contact-work-email" className="text-sm font-medium text-text-soft">
-                  Work email
+              <div className="mt-6">
+                <label htmlFor="contact-message" className="text-sm font-medium text-[#5a5249]">
+                  Message
                 </label>
-                <input
-                  id="contact-work-email"
-                  name="workEmail"
-                  type="email"
-                  maxLength={MAX_EMAIL_LENGTH}
+                <textarea
+                  id="contact-message"
+                  name="message"
                   required
+                  maxLength={MAX_MESSAGE_LENGTH}
                   suppressHydrationWarning
-                  value={form.workEmail}
+                  value={form.message}
                   onChange={(event) =>
-                    setForm((current) => ({ ...current, workEmail: event.target.value }))
+                    setForm((current) => ({ ...current, message: event.target.value }))
                   }
-                  className="mt-2 h-12 w-full border-0 border-b border-[rgba(20,17,13,0.22)] bg-transparent px-0 text-sm text-text placeholder:text-text-soft/70 focus:border-accent"
+                  rows={6}
+                  placeholder={messageHint}
+                  className="mt-2 w-full rounded-xl border border-[rgba(20,17,13,0.18)] bg-white px-4 py-3 text-sm text-[#14110d] placeholder:text-[#5a5249]/70 focus:border-[#7a5f2e]"
                 />
-                {errors.workEmail ? <p className="mt-2 text-xs text-[#f4b4b4]">{errors.workEmail}</p> : null}
+                <div className="mt-2 flex items-center justify-between">
+                  {errors.message ? (
+                    <p className="text-xs font-medium text-[#9f1239]">{errors.message}</p>
+                  ) : (
+                    <span />
+                  )}
+                  <p className="text-xs text-[#5a5249]/80">
+                    {messageLength}/{MAX_MESSAGE_LENGTH}
+                  </p>
+                </div>
               </div>
 
-              <div>
-                <label htmlFor="contact-company" className="text-sm font-medium text-text-soft">
-                  Company
-                </label>
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="contact-website">Website</label>
                 <input
-                  id="contact-company"
-                  name="company"
+                  id="contact-website"
+                  name="website"
                   type="text"
-                  maxLength={MAX_COMPANY_LENGTH}
-                  required
+                  tabIndex={-1}
+                  autoComplete="off"
                   suppressHydrationWarning
-                  value={form.company}
-                  onChange={(event) => setForm((current) => ({ ...current, company: event.target.value }))}
-                  className="mt-2 h-12 w-full border-0 border-b border-[rgba(20,17,13,0.22)] bg-transparent px-0 text-sm text-text placeholder:text-text-soft/70 focus:border-accent"
+                  value={form.website}
+                  onChange={(event) =>
+                    setForm((current) => ({ ...current, website: event.target.value }))
+                  }
                 />
-                {errors.company ? <p className="mt-2 text-xs text-[#f4b4b4]">{errors.company}</p> : null}
               </div>
 
-              <div>
-                <label htmlFor="contact-need" className="text-sm font-medium text-text-soft">
-                  What do you need?
-                </label>
-                <select
-                  id="contact-need"
-                  name="need"
-                  required
-                  suppressHydrationWarning
-                  value={form.need}
-                  onChange={(event) =>
-                    setForm((current) => ({ ...current, need: event.target.value as NeedOption }))
-                  }
-                  className="mt-2 h-12 w-full border-0 border-b border-[rgba(20,17,13,0.22)] bg-transparent px-0 text-sm text-text focus:border-accent"
+              {isSuccess ? (
+                <p
+                  role="status"
+                  className="mt-5 rounded-xl border border-emerald-700/25 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-950"
                 >
-                  {needs.map((need) => (
-                    <option key={need.value} value={need.value}>
-                      {need.label}
-                    </option>
-                  ))}
-                </select>
+                  Thanks — your message has been sent. We&apos;ll follow up soon.
+                </p>
+              ) : null}
+              {submitError ? (
+                <p
+                  role="alert"
+                  className="mt-5 rounded-xl border border-rose-700/25 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-950"
+                >
+                  {submitError}
+                </p>
+              ) : null}
+
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-xs leading-5 text-[#5a5249]/90">
+                  We use this information only to respond to your request. No marketing spam.
+                </p>
+                <MagneticButton
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="inline-flex h-14 items-center justify-center rounded-full bg-[#14110d] px-8 text-sm font-semibold text-[#f5f3ef] transition-all duration-300 hover:-translate-y-0.5 hover:bg-black disabled:cursor-not-allowed disabled:opacity-70"
+                >
+                  {isSubmitting ? "Sending..." : "Send message"}
+                </MagneticButton>
               </div>
-            </div>
-
-            <div className="mt-5">
-              <label htmlFor="contact-message" className="text-sm font-medium text-text-soft">
-                Message
-              </label>
-              <textarea
-                id="contact-message"
-                name="message"
-                required
-                maxLength={MAX_MESSAGE_LENGTH}
-                suppressHydrationWarning
-                value={form.message}
-                onChange={(event) => setForm((current) => ({ ...current, message: event.target.value }))}
-                rows={6}
-                placeholder={messageHint}
-                className="mt-2 w-full border border-[rgba(20,17,13,0.18)] bg-white/60 px-4 py-3 text-sm text-text placeholder:text-text-soft/70 focus:border-accent"
-              />
-              <div className="mt-2 flex items-center justify-between">
-                {errors.message ? <p className="text-xs text-[#f4b4b4]">{errors.message}</p> : <span />}
-                <p className="text-xs text-text-soft/70">{messageLength}/{MAX_MESSAGE_LENGTH}</p>
-              </div>
-            </div>
-
-            <div className="hidden" aria-hidden="true">
-              <label htmlFor="contact-website">Website</label>
-              <input
-                id="contact-website"
-                name="website"
-                type="text"
-                tabIndex={-1}
-                autoComplete="off"
-                suppressHydrationWarning
-                value={form.website}
-                onChange={(event) => setForm((current) => ({ ...current, website: event.target.value }))}
-              />
-            </div>
-
-            {isSuccess ? (
-              <p className="mt-5 rounded-xl border border-green-300/30 bg-green-300/10 px-4 py-3 text-sm text-green-200">
-                Thanks — your message has been sent. We&apos;ll follow up soon.
-              </p>
-            ) : null}
-            {submitError ? (
-              <p className="mt-5 rounded-xl border border-red-300/30 bg-red-300/10 px-4 py-3 text-sm text-red-200">
-                {submitError}
-              </p>
-            ) : null}
-
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-xs leading-5 text-text-soft/80">
-                We use this information only to respond to your request. No marketing spam.
-              </p>
-              <MagneticButton
-                type="submit"
-                disabled={isSubmitting}
-                className="inline-flex h-14 items-center justify-center rounded-full bg-[#14110d] px-8 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-black disabled:cursor-not-allowed disabled:opacity-70"
-              >
-                {isSubmitting ? "Sending..." : "Send message"}
-              </MagneticButton>
-            </div>
-          </form>
-        </RevealOnScroll>
+            </form>
+          </MovingFrame>
+        </BlurFade>
       </div>
     </section>
   );

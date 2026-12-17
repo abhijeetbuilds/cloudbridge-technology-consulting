@@ -13,10 +13,27 @@ export type StatItem = {
 
 export const proofHeading = siteContent.proof.heading;
 
+function parseNumericStat(rawValue: string): { value?: number; suffix?: string } {
+  const match = rawValue.trim().match(/^(\d+(?:\.\d+)?)(.*)$/);
+  if (!match) {
+    return {};
+  }
+  const parsed = Number(match[1]);
+  if (!Number.isFinite(parsed)) {
+    return {};
+  }
+  return { value: parsed, suffix: match[2] || "" };
+}
+
 export const stats: StatItem[] = siteContent.proof.items
   .filter((item) => !item.requiresFounderProfile || founderProfileIsPublished)
-  .map((item) => ({
-    label: item.label,
-    displayOverride: item.value,
-    requiresFounderProfile: item.requiresFounderProfile,
-  }));
+  .map((item) => {
+    const parsed = parseNumericStat(item.value);
+    return {
+      label: item.label,
+      value: parsed.value,
+      suffix: parsed.suffix,
+      displayOverride: parsed.value === undefined ? item.value : undefined,
+      requiresFounderProfile: item.requiresFounderProfile,
+    };
+  });
