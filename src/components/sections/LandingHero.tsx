@@ -1,215 +1,122 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import {
-  motion,
-  useMotionValueEvent,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "motion/react";
+import { useReducedMotion } from "motion/react";
+import { ArrowUpRight } from "lucide-react";
+import SplitText from "@/components/SplitText";
 import { MagneticLink } from "@/components/interactive/Magnetic";
-import { journeys } from "@/data/journeys";
 import { SITE_CONTACT } from "@/config/site";
 import { siteContent } from "@/data/siteContent";
 
-const SUGGESTIONS = journeys.map((journey) => journey.title);
-
-function PosterFallback() {
-  return (
-    <picture className="absolute inset-0 block">
-      <source media="(max-width: 767px)" srcSet="/hero/poster-mobile.jpg" />
-      <img
-        src="/hero/poster.jpg"
-        alt=""
-        className="h-full w-full object-cover object-center"
-        fetchPriority="high"
-      />
-    </picture>
-  );
-}
-
-export function AskCloudBridgeSection() {
-  return (
-    <section className="bg-bg py-12 sm:py-14" aria-label="Ask CloudBridge">
-      <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-8 lg:px-14">
-        <div className="mx-auto max-w-[34rem] rounded-2xl border border-white/10 bg-[rgba(10,9,8,0.64)] p-3 shadow-[0_18px_50px_rgba(0,0,0,0.28)] backdrop-blur-md">
-          <label htmlFor="ask-cloudbridge" className="sr-only">
-            Ask CloudBridge
-          </label>
-          <input
-            id="ask-cloudbridge"
-            type="text"
-            placeholder="Ask CloudBridge about your transformation goals..."
-            suppressHydrationWarning
-            className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-text placeholder:text-text-soft/70"
-          />
-          <div className="mt-2.5 flex flex-wrap justify-center gap-2">
-            {SUGGESTIONS.map((item) => (
-              <button
-                type="button"
-                key={item}
-                suppressHydrationWarning
-                className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[0.68rem] font-medium text-text-soft transition-all hover:border-white/20 hover:text-text sm:text-xs"
-              >
-                {item}
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export function LandingHero() {
-  const heroContainerRef = useRef<HTMLDivElement>(null);
-  const reducedMotion = useReducedMotion();
-  const [isMobile, setIsMobile] = useState(false);
-  const [navTheme, setNavTheme] = useState<"dark" | "light">("dark");
-  const { scrollYProgress } = useScroll({
-    target: heroContainerRef,
-    offset: ["start start", "end end"],
-  });
-
-  const videoScale = useTransform(scrollYProgress, [0, 1], [1, 1.35]);
-  const headlineY = useTransform(scrollYProgress, [0, 0.4], [0, -80]);
-  const headlineOpacity = useTransform(scrollYProgress, [0, 0.32, 0.4], [1, 1, 0]);
-  const doorwayScale = useTransform(scrollYProgress, [0, 1], [1, 26]);
-  const doorwayOpacity = useTransform(scrollYProgress, [0.2, 0.45, 1], [0, 0.9, 1]);
-  const doorwayRadius = useTransform(scrollYProgress, [0, 1], ["1.25rem", "0rem"]);
-
-  useEffect(() => {
-    const mobileQuery = window.matchMedia("(max-width: 767px)");
-    const updateMobile = () => setIsMobile(mobileQuery.matches);
-    updateMobile();
-    mobileQuery.addEventListener("change", updateMobile);
-    return () => mobileQuery.removeEventListener("change", updateMobile);
-  }, []);
-
-  useMotionValueEvent(scrollYProgress, "change", (value) => {
-    if (reducedMotion) {
-      return;
-    }
-
-    const nextTheme = value >= 0.97 ? "light" : "dark";
-    setNavTheme((current) => (current === nextTheme ? current : nextTheme));
-  });
-
-  const pinEnabled = !reducedMotion;
+  const reducedMotion = Boolean(useReducedMotion());
 
   return (
     <section
-      data-nav-theme={pinEnabled ? navTheme : "dark"}
       aria-label="CloudBridge landing hero"
-      className="relative bg-black"
+      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#060914] pt-24 text-white sm:pt-28"
     >
-      <div ref={heroContainerRef} className={pinEnabled ? "relative h-[220vh]" : "relative"}>
-        <div className={pinEnabled ? "sticky top-0 h-[100svh] overflow-hidden" : "relative min-h-[100svh] overflow-hidden"}>
-          <motion.div
-            className="absolute inset-0"
-            style={
-              pinEnabled
-                ? {
-                    scale: videoScale,
-                    transformOrigin: "62% 50%",
-                    willChange: "transform",
-                  }
-                : undefined
-            }
+      {/* Uploaded dusk bridge video backdrop */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        {!reducedMotion ? (
+          <video
+            className="h-full w-full object-cover object-center"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-hidden="true"
           >
-            {!reducedMotion ? (
-              <video
-                className="h-full w-full object-cover object-center"
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                poster={isMobile ? "/hero/poster-mobile.jpg" : "/hero/poster.jpg"}
-                aria-hidden="true"
-              >
-                <source media="(max-width: 767px)" src="/hero/bg-mobile.mp4" type="video/mp4" />
-                <source src="/hero/bg.mp4" type="video/mp4" />
-              </video>
-            ) : (
-              <PosterFallback />
-            )}
-          </motion.div>
-
+            <source src="/hero/bridge-hero.mp4" type="video/mp4" />
+          </video>
+        ) : (
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.7)_0%,rgba(0,0,0,0)_45%)]"
+            className="h-full w-full bg-[radial-gradient(circle_at_50%_30%,#1e2d56_0%,#0a1022_55%,#05070e_100%)]"
           />
-          <div aria-hidden="true" className="hero-ambient" />
+        )}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,9,22,0.62)_0%,rgba(6,11,26,0.44)_44%,rgba(5,8,18,0.88)_100%)]"
+        />
+      </div>
 
-          {pinEnabled ? (
-            <motion.div
-              aria-hidden="true"
-              className="pointer-events-none absolute left-[62%] top-1/2 h-[28vh] min-h-[7rem] w-[clamp(72px,8vw,130px)] -translate-x-1/2 -translate-y-1/2 bg-[#faf9f7]"
-              style={{
-                scale: doorwayScale,
-                opacity: doorwayOpacity,
-                borderRadius: doorwayRadius,
-                willChange: "transform,opacity,border-radius",
-              }}
-            />
-          ) : null}
+      {/* Centered Hero Copy + Primary & Secondary CTAs */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[1240px] flex-1 flex-col items-center justify-center px-4 pb-16 pt-8 text-center sm:px-6 sm:pb-20 lg:px-10">
+        <SplitText
+          tag="p"
+          text={siteContent.hero.eyebrow}
+          splitType="words"
+          effect="fade"
+          mask={false}
+          trigger="load"
+          delay={40}
+          duration={0.6}
+          textAlign="center"
+          className="inline-block rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-[#d5e0ff] backdrop-blur-md"
+        />
 
-          <motion.div
-            className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1440px] flex-col justify-center px-4 pb-16 pt-28 sm:px-8 sm:pt-32 lg:px-14"
-            style={
-              pinEnabled
-                ? {
-                    y: headlineY,
-                    opacity: headlineOpacity,
-                    willChange: "transform,opacity",
-                  }
-                : undefined
-            }
+        <SplitText
+          tag="h1"
+          text={siteContent.hero.headline}
+          splitType="chars"
+          effect="rise"
+          mask
+          trigger="load"
+          delay={26}
+          duration={0.78}
+          textAlign="center"
+          className="mt-5 max-w-4xl text-[clamp(2.5rem,6.4vw,5.4rem)] font-medium leading-[1.06] text-white [text-wrap:balance]"
+        />
+
+        <SplitText
+          tag="p"
+          text={siteContent.hero.subheadline}
+          splitType="words"
+          effect="rise"
+          mask
+          trigger="load"
+          delay={28}
+          duration={0.62}
+          textAlign="center"
+          className="mt-4 max-w-2xl text-sm leading-7 text-white/85 [text-wrap:balance] sm:text-base"
+        />
+
+        <div className="mt-8 flex flex-col items-stretch justify-center gap-3.5 sm:flex-row sm:items-center">
+          <MagneticLink
+            href={SITE_CONTACT.bookingUrl || "#contact"}
+            target={SITE_CONTACT.bookingUrl ? "_blank" : undefined}
+            rel={SITE_CONTACT.bookingUrl ? "noopener noreferrer" : undefined}
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] bg-white px-6 py-3 text-sm font-semibold text-[#111318] shadow-[0_12px_32px_rgba(0,0,0,0.32)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#eef2ff]"
           >
-            <div className="w-full lg:w-[min(34rem,40vw)]">
-              <p className="text-xs font-medium uppercase tracking-[0.28em] text-accent">
-                {siteContent.hero.eyebrow}
-              </p>
-              <h1 className="mt-5 text-[clamp(2.25rem,7vw,3.8rem)] leading-[0.96] text-text [text-wrap:balance] lg:text-[clamp(2.75rem,5.5vw,5.5rem)]">
-                {siteContent.hero.headline}
-              </h1>
-              <p className="mt-6 text-sm leading-7 text-text-soft [text-wrap:balance] sm:text-base">
-                {siteContent.hero.subheadline}
-              </p>
+            <SplitText
+              tag="span"
+              text={siteContent.hero.primaryCta}
+              splitType="words"
+              effect="rise"
+              mask
+              trigger="load"
+              delay={32}
+              duration={0.58}
+            />
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </MagneticLink>
 
-              <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-                <MagneticLink
-                  href={SITE_CONTACT.bookingUrl || "#contact"}
-                  target={SITE_CONTACT.bookingUrl ? "_blank" : undefined}
-                  rel={SITE_CONTACT.bookingUrl ? "noopener noreferrer" : undefined}
-                  className="inline-flex min-h-12 items-center justify-center rounded-full bg-text px-6 py-3 text-sm font-semibold text-bg transition-all duration-300 hover:-translate-y-0.5 hover:bg-white"
-                >
-                  {siteContent.hero.primaryCta}
-                </MagneticLink>
-                <MagneticLink
-                  href="#engagements"
-                  className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/30 px-6 py-3 text-sm font-semibold text-text transition-all duration-300 hover:-translate-y-0.5 hover:border-white/60 hover:bg-white/5"
-                >
-                  {siteContent.hero.secondaryCta}
-                </MagneticLink>
-              </div>
-            </div>
-          </motion.div>
-
-          <div className="pointer-events-none absolute inset-x-0 bottom-7 z-20 hidden md:block">
-            <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-14">
-              <a
-                href="#services"
-                aria-label="Scroll to services"
-                className="pointer-events-auto inline-flex flex-col items-center gap-2 text-[0.6rem] font-medium uppercase tracking-[0.28em] text-white/60 motion-safe:animate-pulse"
-              >
-                Scroll
-                <span className="h-6 w-px bg-gradient-to-b from-accent/80 to-transparent" />
-              </a>
-            </div>
-          </div>
+          <MagneticLink
+            href="#engagements"
+            className="inline-flex min-h-12 items-center justify-center rounded-[10px] border border-white/35 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-white/65 hover:bg-white/15"
+          >
+            <SplitText
+              tag="span"
+              text={siteContent.hero.secondaryCta}
+              splitType="words"
+              effect="rise"
+              mask
+              trigger="load"
+              delay={32}
+              duration={0.58}
+            />
+          </MagneticLink>
         </div>
       </div>
     </section>

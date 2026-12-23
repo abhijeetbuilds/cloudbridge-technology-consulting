@@ -17,27 +17,23 @@ const marqueeItems = [...techLabels, ...techLabels];
 export function TechMarquee() {
   return (
     <section
-      data-nav-theme="light"
       aria-label="Technology capabilities"
-      className="border-y border-[rgba(20,17,13,0.10)] bg-[#faf9f7] py-4"
+      className="border-y border-[#0f1736]/10 bg-white py-3.5"
     >
       <Marquee
         pauseOnHover
         pauseOnFocus
-        trackClassName="gap-8 whitespace-nowrap px-4 py-2 text-[1.15rem] text-[#14110d]/45 sm:text-[1.3rem]"
+        trackClassName="gap-8 whitespace-nowrap px-4 py-2 text-base font-medium text-[#0f1736]/55 sm:text-lg"
       >
         {marqueeItems.map((item, index) => (
           <span
             key={`${item}-${index}`}
             tabIndex={index < techLabels.length ? 0 : -1}
             aria-hidden={index >= techLabels.length ? true : undefined}
-            className="inline-flex items-center gap-8 rounded-sm font-serif tracking-[0.02em] transition-colors focus-visible:text-[#14110d] hover:text-[#14110d]/75"
+            className="inline-flex items-center gap-8 rounded-sm tracking-[0.02em] transition-colors focus-visible:text-[#4b6eff] hover:text-[#0f1736]"
           >
             <span>{item}</span>
-            <span
-              aria-hidden="true"
-              className="h-3 w-px bg-[rgba(122,95,46,0.28)]"
-            />
+            <span aria-hidden="true" className="h-3 w-px bg-[#4b6eff]/35" />
           </span>
         ))}
       </Marquee>

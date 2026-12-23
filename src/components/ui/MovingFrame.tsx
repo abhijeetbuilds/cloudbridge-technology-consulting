@@ -3,7 +3,6 @@
 import { motion, useReducedMotion, useSpring } from "motion/react";
 import { useEffect, useState } from "react";
 import type { MouseEvent, ReactNode } from "react";
-import { BorderBeam } from "@/components/effects/BorderBeam";
 import { cn } from "@/lib/utils";
 
 type MovingFrameProps = {
@@ -27,7 +26,7 @@ export function MovingFrame({
   innerClassName,
   tone = "dark",
   tilt3d = true,
-  maxTilt = 3.2,
+  maxTilt = 3.0,
   showBeam = true,
   showBrackets = true,
   showScanLine = false,
@@ -75,11 +74,11 @@ export function MovingFrame({
   const bracketColor =
     tone === "dark"
       ? isEngaged
-        ? "border-[#d8c3a5]/80"
-        : "border-[#d8c3a5]/35"
+        ? "border-[#7d98ff]/80"
+        : "border-[#7d98ff]/35"
       : isEngaged
-        ? "border-[#7a5f2e]/75"
-        : "border-[#7a5f2e]/30";
+        ? "border-[#4b6eff]/70"
+        : "border-[#0f1736]/20";
 
   return (
     <div
@@ -91,14 +90,14 @@ export function MovingFrame({
       <motion.div
         data-spotlight={spotlight ? "" : undefined}
         className={cn(
-          "preserve-3d relative h-full w-full overflow-hidden rounded-[1.5rem] border transition-colors duration-300",
+          "preserve-3d relative h-full w-full overflow-hidden rounded-[1.25rem] border transition-colors duration-300",
           tone === "dark"
-            ? "border-white/10 bg-[#090a0c] text-[#f5f3ef] shadow-[0_24px_70px_rgba(0,0,0,0.42)]"
-            : "border-[rgba(20,17,13,0.11)] bg-[#ffffff] text-[#14110d] shadow-[0_18px_52px_rgba(20,17,13,0.08)]",
+            ? "border-white/12 bg-[#07090f] text-white shadow-[0_24px_64px_rgba(6,10,24,0.42)]"
+            : "border-[rgba(15,23,54,0.1)] bg-white text-[#0f1736] shadow-[0_18px_46px_rgba(15,23,54,0.08)]",
           isEngaged &&
             (tone === "dark"
-              ? "border-[#d8c3a5]/30"
-              : "border-[#7a5f2e]/30"),
+              ? "border-[#4b6eff]/45"
+              : "border-[#4b6eff]/35"),
           innerClassName
         )}
         style={
@@ -117,25 +116,23 @@ export function MovingFrame({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-20"
         >
-          {showBeam && !reducedMotion ? (
-            <BorderBeam
-              duration={isEngaged ? 8 : 13}
-              opacity={isEngaged ? 0.85 : 0.45}
-              colorFrom={
+          {showBeam ? (
+            <div
+              className={cn(
+                "pointer-events-none absolute inset-0 rounded-[inherit] border",
                 tone === "dark"
-                  ? "rgba(216, 195, 165, 0.85)"
-                  : "rgba(122, 95, 46, 0.65)"
-              }
-              colorTo={
-                tone === "dark"
-                  ? "rgba(216, 195, 165, 0.1)"
-                  : "rgba(122, 95, 46, 0.08)"
-              }
+                  ? isEngaged
+                    ? "border-[#7d98ff]/35"
+                    : "border-white/10"
+                  : isEngaged
+                    ? "border-[#4b6eff]/25"
+                    : "border-[#0f1736]/8"
+              )}
             />
           ) : null}
 
           {showScanLine && !reducedMotion ? (
-            <div className="frame-scan-line absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#d8c3a5]/55 to-transparent" />
+            <div className="frame-scan-line absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#7d98ff]/65 to-transparent" />
           ) : null}
 
           {showBrackets ? (
@@ -174,8 +171,8 @@ export function MovingFrame({
           {frameLabel ? (
             <div
               className={cn(
-                "absolute right-6 top-5 font-sans text-[0.62rem] font-medium uppercase tracking-[0.22em]",
-                tone === "dark" ? "text-[#d8c3a5]/65" : "text-[#7a5f2e]/75"
+                "absolute right-6 top-5 font-sans text-[0.62rem] font-semibold uppercase tracking-[0.2em]",
+                tone === "dark" ? "text-[#9fb3ff]/75" : "text-[#4a5574]/80"
               )}
             >
               {frameLabel}

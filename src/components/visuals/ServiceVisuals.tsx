@@ -22,7 +22,7 @@ function baseTransition(reducedMotion: boolean, delay = 0) {
 export function ModernizationVisual({ className = "" }: VisualProps) {
   const reducedMotion = Boolean(useReducedMotion());
   return (
-    <svg viewBox="0 0 320 240" fill="none" stroke="#d8c3a5" strokeWidth="1.5" className={className} aria-hidden="true">
+    <svg viewBox="0 0 320 240" fill="none" stroke="#7d98ff" strokeWidth="1.5" className={className} aria-hidden="true">
       {[0, 1, 2, 3].map((index) => (
         <motion.rect
           key={index}
@@ -42,7 +42,7 @@ export function ModernizationVisual({ className = "" }: VisualProps) {
 export function CloudMigrationVisual({ className = "" }: VisualProps) {
   const reducedMotion = Boolean(useReducedMotion());
   return (
-    <svg viewBox="0 0 320 240" fill="none" stroke="#d8c3a5" strokeWidth="1.5" className={className} aria-hidden="true">
+    <svg viewBox="0 0 320 240" fill="none" stroke="#7d98ff" strokeWidth="1.5" className={className} aria-hidden="true">
       <path d="M66 70h58v44H66zM196 126h58v44h-58z" />
       <path d="M124 92C178 92 160 148 196 148" />
       <motion.circle
@@ -67,7 +67,7 @@ export function ApiIntegrationVisual({ className = "" }: VisualProps) {
   ];
 
   return (
-    <svg viewBox="0 0 320 240" fill="none" stroke="#d8c3a5" strokeWidth="1.5" className={className} aria-hidden="true">
+    <svg viewBox="0 0 320 240" fill="none" stroke="#7d98ff" strokeWidth="1.5" className={className} aria-hidden="true">
       <path d="M70 80L160 62L246 88L224 164L110 166L70 80Z" />
       {nodes.map((node, index) => (
         <circle key={index} cx={node.x} cy={node.y} r="4" />
@@ -90,7 +90,7 @@ export function ApiIntegrationVisual({ className = "" }: VisualProps) {
 export function AiEngineeringVisual({ className = "" }: VisualProps) {
   const reducedMotion = Boolean(useReducedMotion());
   return (
-    <svg viewBox="0 0 320 240" fill="none" stroke="#d8c3a5" strokeWidth="1.5" className={className} aria-hidden="true">
+    <svg viewBox="0 0 320 240" fill="none" stroke="#7d98ff" strokeWidth="1.5" className={className} aria-hidden="true">
       <path d="M92 82L160 54L228 82L228 158L160 186L92 158Z" />
       <path d="M82 66h-16v108h16M238 66h16v108h-16" />
       {[{ x: 92, y: 82 }, { x: 160, y: 54 }, { x: 228, y: 82 }, { x: 228, y: 158 }, { x: 160, y: 186 }, { x: 92, y: 158 }].map(
@@ -112,7 +112,7 @@ export function AiEngineeringVisual({ className = "" }: VisualProps) {
 export function QualityEngineeringVisual({ className = "" }: VisualProps) {
   const reducedMotion = Boolean(useReducedMotion());
   return (
-    <svg viewBox="0 0 320 240" fill="none" stroke="#d8c3a5" strokeWidth="1.5" className={className} aria-hidden="true">
+    <svg viewBox="0 0 320 240" fill="none" stroke="#7d98ff" strokeWidth="1.5" className={className} aria-hidden="true">
       <rect x="58" y="106" width="204" height="18" rx="9" />
       <motion.rect
         x="60"
@@ -140,7 +140,7 @@ export function QualityEngineeringVisual({ className = "" }: VisualProps) {
 export function SecurityIdentityVisual({ className = "" }: VisualProps) {
   const reducedMotion = Boolean(useReducedMotion());
   return (
-    <svg viewBox="0 0 320 240" fill="none" stroke="#d8c3a5" strokeWidth="1.5" className={className} aria-hidden="true">
+    <svg viewBox="0 0 320 240" fill="none" stroke="#7d98ff" strokeWidth="1.5" className={className} aria-hidden="true">
       <motion.path
         d="M160 52l62 22v44c0 38-25 66-62 78-37-12-62-40-62-78V74l62-22Z"
         strokeLinecap="round"
@@ -158,7 +158,7 @@ export function SecurityIdentityVisual({ className = "" }: VisualProps) {
 export function DevOpsVisual({ className = "" }: VisualProps) {
   const reducedMotion = Boolean(useReducedMotion());
   return (
-    <svg viewBox="0 0 320 240" fill="none" stroke="#d8c3a5" strokeWidth="1.5" className={className} aria-hidden="true">
+    <svg viewBox="0 0 320 240" fill="none" stroke="#7d98ff" strokeWidth="1.5" className={className} aria-hidden="true">
       <circle cx="70" cy="120" r="28" />
       <path d="M98 120h124" strokeDasharray="5 7" />
       <path d="M222 120h28" />
@@ -177,7 +177,7 @@ export function DevOpsVisual({ className = "" }: VisualProps) {
 export function ManagedServicesVisual({ className = "" }: VisualProps) {
   const reducedMotion = Boolean(useReducedMotion());
   return (
-    <svg viewBox="0 0 320 240" fill="none" stroke="#d8c3a5" strokeWidth="1.5" className={className} aria-hidden="true">
+    <svg viewBox="0 0 320 240" fill="none" stroke="#7d98ff" strokeWidth="1.5" className={className} aria-hidden="true">
       <circle cx="160" cy="120" r="72" strokeDasharray="8 8" />
       <circle cx="160" cy="120" r="35" />
       <motion.path
@@ -195,7 +195,7 @@ export function ManagedServicesVisual({ className = "" }: VisualProps) {
 export function AiTrainingVisual({ className = "" }: VisualProps) {
   const reducedMotion = Boolean(useReducedMotion());
   return (
-    <svg viewBox="0 0 320 240" fill="none" stroke="#d8c3a5" strokeWidth="1.5" className={className} aria-hidden="true">
+    <svg viewBox="0 0 320 240" fill="none" stroke="#7d98ff" strokeWidth="1.5" className={className} aria-hidden="true">
       <path d="M74 76h172v88H74zM112 182h96M160 164v18" />
       <path d="M104 105h58M104 126h92M104 147h40" />
       <motion.circle

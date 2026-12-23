@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" fill="none">
+  <defs>
+    <linearGradient id="cloud-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1b294d"/>
+      <stop offset="100%" stop-color="#080e1e"/>
+    </linearGradient>
+  </defs>
+  <!-- On-prem source platform -->
+  <rect x="96" y="232" width="166" height="108" rx="18" fill="url(#cloud-dark)" stroke="#7d98ff" stroke-opacity="0.45" stroke-width="2"/>
+  <rect x="122" y="262" width="114" height="14" rx="7" fill="#7d98ff" fill-opacity="0.32"/>
+  <rect x="122" y="290" width="84" height="12" rx="6" fill="#ffffff" fill-opacity="0.25"/>
+  <!-- Landing zone cloud tier -->
+  <rect x="364" y="88" width="184" height="130" rx="22" fill="url(#cloud-dark)" stroke="#d8c3a5" stroke-width="2.2"/>
+  <rect x="392" y="116" width="54" height="42" rx="10" fill="#4b6eff" fill-opacity="0.85"/>
+  <rect x="462" y="116" width="58" height="42" rx="10" fill="#d8c3a5" fill-opacity="0.85"/>
+  <rect x="392" y="172" width="128" height="12" rx="6" fill="#ffffff" fill-opacity="0.28"/>
+  <!-- Migration wave bridge -->
+  <path d="M180 232 C220 144, 285 112, 364 148" stroke="#d8c3a5" stroke-width="3"/>
+  <path d="M262 286 C355 286, 425 256, 456 218" stroke="#7d98ff" stroke-width="2" stroke-dasharray="6 6"/>
+  <circle cx="272" cy="158" r="10" fill="#7d98ff" stroke="#ffffff" stroke-width="2.5"/>
+</svg>

@@ -3,31 +3,25 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { connection } from "next/server";
 import { SHOW_INSIGHTS, SITE_CONTACT } from "@/config/site";
+import { sectors } from "@/data/sectors";
 import { services } from "@/data/services";
-import { siteContent } from "@/data/siteContent";
-
-const footerSections = [
-  {
-    title: "Services",
-    links: services.map((service) => ({
-      label: service.name,
-      href: `/services/${service.id}`,
-    })),
-  },
-  {
-    title: "Company",
-    links: [
-      { label: "Sectors", href: "/#sectors" },
-      { label: "About", href: "/#about" },
-      { label: "Training", href: "/#training" },
-      { label: "Contact", href: "/#contact" },
-    ],
-  },
-];
 
 export async function Footer() {
   await connection();
   const copyrightYear = new Date().getFullYear();
+
+  const primaryServices = services.slice(0, 5);
+  const additionalServices = services.slice(5);
+
+  const companyLinks = [
+    ...sectors.map((sector) => ({ label: sector.name, href: `/sectors/${sector.id}` })),
+    { label: "Our Approach", href: "/#approach" },
+    { label: "About Leadership", href: "/#about" },
+    { label: "Engagements", href: "/#engagements" },
+    { label: "AI Training", href: "/#training" },
+    ...(SHOW_INSIGHTS ? [{ label: "Insights", href: "/#insights" }] : []),
+  ];
+
   const contactItems = [
     SITE_CONTACT.email
       ? {
@@ -36,7 +30,7 @@ export async function Footer() {
           content: (
             <a
               href={`mailto:${SITE_CONTACT.email}`}
-              className="rounded-sm transition-colors hover:text-[#d8c3a5]"
+              className="underline decoration-[#0f1736]/25 underline-offset-4 transition-colors hover:text-[#4b6eff]"
             >
               {SITE_CONTACT.email}
             </a>
@@ -50,7 +44,7 @@ export async function Footer() {
           content: (
             <a
               href={`tel:${SITE_CONTACT.phone}`}
-              className="rounded-sm transition-colors hover:text-[#d8c3a5]"
+              className="underline decoration-[#0f1736]/25 underline-offset-4 transition-colors hover:text-[#4b6eff]"
             >
               {SITE_CONTACT.phone}
             </a>
@@ -102,93 +96,142 @@ export async function Footer() {
     icon: ReactNode;
   }>;
 
-  const sections = footerSections.map((section) =>
-    section.title !== "Company"
-      ? section
-      : {
-          ...section,
-          links: SHOW_INSIGHTS
-            ? [
-                ...section.links.filter((link) => link.label !== "Contact"),
-                { label: "Insights", href: "/#insights" },
-                ...section.links.filter((link) => link.label === "Contact"),
-              ]
-            : section.links,
-        }
-  );
-
   return (
-    <footer data-nav-theme="dark" className="relative z-20 border-t border-white/10 bg-[#060606]">
-      <div className="mx-auto w-full max-w-[1200px] px-4 pb-14 pt-14 sm:px-6 lg:px-12 lg:pb-16 lg:pt-16">
-        <div className="grid grid-cols-1 items-start gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
-          <section aria-labelledby="footer-company-heading" className="pt-1">
-            <Link
-              href="/#top"
-              className="inline-flex items-center gap-3 rounded-sm"
-              aria-label="CloudBridge home"
+    <footer className="relative z-20 border-t border-[#e2e6f0] bg-white text-[#0f1736]">
+      <div className="mx-auto w-full max-w-[1240px] px-4 pb-10 pt-16 sm:px-6 lg:px-12">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
+          <section aria-labelledby="footer-services-col">
+            <h2
+              id="footer-services-col"
+              className="mb-5 font-sans text-base font-semibold text-[#0f1736]"
             >
-              <span
-                aria-hidden="true"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#d8c3a5]/35 bg-[#14171b] text-[0.65rem] font-semibold text-[#d8c3a5]"
-              >
-                CB
-              </span>
-              <span id="footer-company-heading" className="text-lg font-semibold text-[#f5f3ef]">
-                CloudBridge
-              </span>
-            </Link>
-            <p className="mt-5 max-w-xs text-sm leading-[1.6] text-[#a6a6a6]">
-              {siteContent.site.description}
-            </p>
+              Services
+            </h2>
+            <ul className="space-y-3">
+              {primaryServices.map((service) => (
+                <li key={service.id}>
+                  <Link
+                    href={`/services/${service.id}`}
+                    className="text-sm text-[#4a5574] underline decoration-[#4a5574]/35 underline-offset-4 transition-colors hover:text-[#4b6eff] hover:decoration-[#4b6eff]"
+                  >
+                    {service.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
 
-          {sections.map((section) => (
-            <section key={section.title} className="pt-1">
-              <h2 className="mb-4 font-sans text-[12px] font-medium uppercase tracking-[0.14em] text-[#d8c3a5]">
-                {section.title}
-              </h2>
-              <ul className="space-y-3">
-                {section.links.map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className="rounded-sm text-sm text-[#a6a6a6] transition-colors hover:text-[#d8c3a5]"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
-
-          <section aria-labelledby="footer-contact-heading" className="pt-1">
+          <section aria-labelledby="footer-capabilities-col">
             <h2
-              id="footer-contact-heading"
-              className="mb-4 font-sans text-[12px] font-medium uppercase tracking-[0.14em] text-[#d8c3a5]"
+              id="footer-capabilities-col"
+              className="mb-5 font-sans text-base font-semibold text-[#0f1736]"
             >
-              Contact
+              Capabilities
             </h2>
+            <ul className="space-y-3">
+              {additionalServices.map((service) => (
+                <li key={service.id}>
+                  <Link
+                    href={`/services/${service.id}`}
+                    className="text-sm text-[#4a5574] underline decoration-[#4a5574]/35 underline-offset-4 transition-colors hover:text-[#4b6eff] hover:decoration-[#4b6eff]"
+                  >
+                    {service.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section aria-labelledby="footer-company-col">
+            <h2
+              id="footer-company-col"
+              className="mb-5 font-sans text-base font-semibold text-[#0f1736]"
+            >
+              Company
+            </h2>
+            <ul className="space-y-3">
+              {companyLinks.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-[#4a5574] underline decoration-[#4a5574]/35 underline-offset-4 transition-colors hover:text-[#4b6eff] hover:decoration-[#4b6eff]"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section aria-labelledby="footer-support-col">
+            <h2
+              id="footer-support-col"
+              className="mb-5 font-sans text-base font-semibold text-[#0f1736]"
+            >
+              Support &amp; Legal
+            </h2>
+            <ul className="space-y-3">
+              <li>
+                <Link
+                  href="/#contact"
+                  className="text-sm text-[#4a5574] underline decoration-[#4a5574]/35 underline-offset-4 transition-colors hover:text-[#4b6eff] hover:decoration-[#4b6eff]"
+                >
+                  Book a consultation
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/privacy"
+                  className="text-sm text-[#4a5574] underline decoration-[#4a5574]/35 underline-offset-4 transition-colors hover:text-[#4b6eff] hover:decoration-[#4b6eff]"
+                >
+                  Privacy Statement
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/terms"
+                  className="text-sm text-[#4a5574] underline decoration-[#4a5574]/35 underline-offset-4 transition-colors hover:text-[#4b6eff] hover:decoration-[#4b6eff]"
+                >
+                  Terms of Use
+                </Link>
+              </li>
+            </ul>
+
             {contactItems.length > 0 ? (
-              <address className="space-y-3 text-sm not-italic text-[#a6a6a6]">
+              <address className="mt-5 space-y-2.5 text-xs not-italic text-[#4a5574]">
                 {contactItems.map((item) => {
                   const Icon = item.icon;
                   return (
-                    <p key={item.key} className="flex items-start gap-3">
-                      <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[#d8c3a5]" aria-hidden="true" />
+                    <p key={item.key} className="flex items-start gap-2">
+                      <Icon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#4b6eff]" aria-hidden="true" />
                       {item.content}
                     </p>
                   );
                 })}
               </address>
-            ) : (
-              <Link href="/#contact" className="rounded-sm text-sm text-[#a6a6a6] transition-colors hover:text-[#d8c3a5]">
-                Contact us
-              </Link>
-            )}
+            ) : null}
+          </section>
+        </div>
+
+        <div className="mt-14 flex flex-col gap-5 border-t border-[#e2e6f0] pt-7 text-xs text-[#4a5574] sm:flex-row sm:items-center sm:justify-between lg:pr-16">
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href="/#top"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#e2e6f0] bg-[#f8f9fd] px-3.5 py-2 text-xs font-semibold text-[#0f1736] transition-colors hover:border-[#4b6eff]/40"
+            >
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#1e185c] text-[0.55rem] font-bold text-white">
+                CB
+              </span>
+              <span>CloudBridge</span>
+              {SITE_CONTACT.address ? (
+                <span className="border-l border-[#e2e6f0] pl-2 font-normal text-[#4a5574]">
+                  {SITE_CONTACT.address}
+                </span>
+              ) : null}
+            </Link>
 
             {socialItems.length > 0 ? (
-              <div className="mt-5 flex gap-3" aria-label="Social links">
+              <div className="flex gap-2" aria-label="Social links">
                 {socialItems.map((item) => (
                   <a
                     key={item.key}
@@ -196,38 +239,16 @@ export async function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={item.label}
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[#a6a6a6] transition-colors hover:border-[#d8c3a5]/50 hover:text-[#d8c3a5]"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-[#e2e6f0] bg-white text-[#4a5574] transition-colors hover:border-[#4b6eff]/45 hover:text-[#4b6eff]"
                   >
                     {item.icon}
                   </a>
                 ))}
               </div>
             ) : null}
-          </section>
-        </div>
+          </div>
 
-        <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-[#a6a6a6] sm:flex-row sm:items-center sm:justify-between">
-          <p>© {copyrightYear} CloudBridge Technology Consulting. All rights reserved.</p>
-          <nav aria-label="Legal navigation">
-            <ul className="flex gap-5">
-              <li>
-                <Link
-                  href="/privacy"
-                  className="rounded-sm transition-colors hover:text-[#d8c3a5]"
-                >
-                  Privacy
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/terms"
-                  className="rounded-sm transition-colors hover:text-[#d8c3a5]"
-                >
-                  Terms
-                </Link>
-              </li>
-            </ul>
-          </nav>
+          <p>Copyright © {copyrightYear} CloudBridge Technology Consulting. All rights reserved.</p>
         </div>
       </div>
     </footer>

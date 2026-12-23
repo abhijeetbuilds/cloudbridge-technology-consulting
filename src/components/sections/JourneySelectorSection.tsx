@@ -1,213 +1,127 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { useMemo, useSyncExternalStore } from "react";
-import { HeadingReveal } from "@/components/sections/HeadingReveal";
+import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import SplitText from "@/components/SplitText";
+import { MagneticLink } from "@/components/interactive/Magnetic";
 import { MovingFrame } from "@/components/ui/MovingFrame";
-import { JourneyScene } from "@/components/visuals/JourneyScene";
-import { journeys } from "@/data/journeys";
+import { ServicesPanelScene } from "@/components/visuals/ServicesPanelScene";
+import { SITE_CONTACT } from "@/config/site";
 import { siteContent } from "@/data/siteContent";
 
-const STORAGE_KEY = "cloudbridge:selected-journey";
-const STORAGE_EVENT = "cloudbridge:journey-change";
-
-const stageLabels: Record<string, string> = {
-  "journey-1": "STAGE 01 // MODERNIZATION",
-  "journey-2": "STAGE 02 // CLOUD",
-  "journey-3": "STAGE 03 // AI GUARDRAILS",
-};
-
-function subscribeToJourney(callback: () => void) {
-  window.addEventListener("storage", callback);
-  window.addEventListener(STORAGE_EVENT, callback);
-
-  return () => {
-    window.removeEventListener("storage", callback);
-    window.removeEventListener(STORAGE_EVENT, callback);
-  };
-}
-
-function getJourneySnapshot() {
-  const stored = window.localStorage.getItem(STORAGE_KEY);
-  return journeys.some((journey) => journey.id === stored)
-    ? (stored as (typeof journeys)[number]["id"])
-    : journeys[0].id;
-}
-
-function getServerJourneySnapshot() {
-  return journeys[0].id;
-}
+const pillars = [
+  {
+    id: "application-modernization",
+    label: "CORE MODERNIZATION",
+    title: "Application Modernization",
+    summary:
+      "Move Struts/JSP, ASP.NET Web Forms, WCF and iBATIS/ADO.NET platforms to Spring Boot 3/4 or .NET 8 microservices with Angular front ends.",
+    href: "/services/application-modernization",
+    elevated: false,
+  },
+  {
+    id: "cloud-migration",
+    label: "CLOUD & ARCHITECTURE",
+    title: "Cloud & Security Foundation",
+    summary:
+      "Azure and AWS landing zones, containerization (AKS, Fargate, Container Apps), Terraform/Bicep IaC, and OAuth2/Entra ID controls.",
+    href: "/services/cloud-migration",
+    elevated: true,
+  },
+  {
+    id: "ai-engineering",
+    label: "RESPONSIBLE AI",
+    title: "AI Engineering & Guardrails",
+    summary:
+      "RAG knowledge bases, MCP servers for GitHub Copilot, Azure OpenAI and Claude with secret redaction, citations and OWASP/NIST guardrails.",
+    href: "/services/ai-engineering",
+    elevated: false,
+  },
+] as const;
 
 export function JourneySelectorSection() {
-  const reducedMotion = Boolean(useReducedMotion());
-  const selectedId = useSyncExternalStore(
-    subscribeToJourney,
-    getJourneySnapshot,
-    getServerJourneySnapshot
-  );
-
-  const selectedJourney = useMemo(
-    () => journeys.find((journey) => journey.id === selectedId) ?? journeys[0],
-    [selectedId]
-  );
-
-  const handleTalkToUs = () => {
-    window.dispatchEvent(
-      new CustomEvent("contact:prefill-context", {
-        detail: {
-          need: selectedJourney.need,
-          messageHint: selectedJourney.messageHint,
-        },
-      })
-    );
-    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
   return (
     <section
-      data-nav-theme="dark"
-      aria-labelledby="journey-heading"
-      className="relative overflow-hidden bg-[#090a0c] py-24 text-[#f5f3ef] sm:py-28"
+      aria-labelledby="pillars-heading"
+      className="bg-white py-24 text-[#0f1736] sm:py-28"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-40 top-0 h-[32rem] w-[32rem] rounded-full bg-[radial-gradient(circle,rgba(216,195,165,0.12),transparent_68%)]"
-      />
-      <div className="relative mx-auto grid w-full max-w-[1320px] grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-[minmax(18rem,0.86fr)_minmax(0,1.14fr)] lg:gap-16 lg:px-12">
-        <div className="flex flex-col justify-between gap-10">
-          <div>
-            <p className="text-xs font-medium uppercase tracking-[0.28em] text-[#d8c3a5]">
-              A practical starting point
-            </p>
-            <HeadingReveal>
-              <h2 id="journey-heading" className="mt-5 max-w-xl text-5xl leading-[0.98] text-[#f5f3ef] [text-wrap:balance] sm:text-6xl">
-                Where are you on your journey?
-              </h2>
-            </HeadingReveal>
-            <p className="mt-7 max-w-xl text-base leading-8 text-[#a6a6a6]">
-              {siteContent.premise}
-            </p>
-          </div>
-
-          <MovingFrame
-            tone="dark"
-            tilt3d
-            showBeam
-            showBrackets
-            showScanLine
-            active
-            frameLabel={stageLabels[selectedJourney.id] ?? "ARCHITECTURE STAGE"}
-            className="h-[230px] w-full sm:h-[260px]"
-            innerClassName="bg-[#0d0f12]"
+      <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-10">
+        {/* Centered Header mirroring Infosys "Crafting Intelligent Experiences" */}
+        <div className="mx-auto max-w-3xl text-center">
+          <h2
+            id="pillars-heading"
+            className="text-4xl font-medium leading-[1.12] text-[#0f1736] [text-wrap:balance] sm:text-5xl"
           >
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(216,195,165,0.14),transparent_66%)]"
+            <SplitText
+              tag="span"
+              text="Engineering Intelligent Modernization"
+              splitType="words"
+              effect="rise"
+              mask
+              delay={45}
+              duration={0.68}
+              textAlign="center"
             />
-            <JourneyScene journeyId={selectedJourney.id} />
-            <p className="pointer-events-none absolute bottom-4 left-6 text-[0.65rem] font-medium uppercase tracking-[0.2em] text-[#a6a6a6]">
-              {selectedJourney.firstStep}
-            </p>
-          </MovingFrame>
+          </h2>
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-[#4a5574] sm:text-base">
+            {siteContent.premise}
+          </p>
+          <div className="mt-7 flex justify-center">
+            <MagneticLink
+              href={SITE_CONTACT.bookingUrl || "#contact"}
+              target={SITE_CONTACT.bookingUrl ? "_blank" : undefined}
+              rel={SITE_CONTACT.bookingUrl ? "noopener noreferrer" : undefined}
+              className="inline-flex min-h-12 items-center gap-2 rounded-[10px] bg-[#111318] px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(15,23,54,0.18)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1d253b]"
+            >
+              <span>Book a free consultation</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </MagneticLink>
+          </div>
         </div>
 
-        <div>
-          <fieldset>
-            <legend className="sr-only">Select your journey</legend>
-            <div role="radiogroup" aria-labelledby="journey-heading" className="border-y border-white/10">
-              {journeys.map((journey, index) => {
-                const isSelected = selectedId === journey.id;
-                return (
-                  <label key={journey.id} className="group relative block cursor-pointer border-b border-white/10 last:border-b-0">
-                    <input
-                      type="radio"
-                      name="journey"
-                      value={journey.id}
-                      checked={isSelected}
-                      onChange={() => {
-                        window.localStorage.setItem(STORAGE_KEY, journey.id);
-                        window.dispatchEvent(new Event(STORAGE_EVENT));
-                      }}
-                      className="peer sr-only"
-                    />
-                    {isSelected ? (
-                      <motion.span
-                        layoutId={reducedMotion ? undefined : "journey-active-rail"}
-                        aria-hidden="true"
-                        transition={
-                          reducedMotion
-                            ? { duration: 0 }
-                            : { type: "spring", stiffness: 300, damping: 28 }
-                        }
-                        className="pointer-events-none absolute inset-y-2 left-0 w-[2px] rounded-full bg-[#d8c3a5]"
-                      />
-                    ) : null}
-                    <div
-                      className={`flex min-h-14 items-center gap-5 px-4 py-6 transition-colors duration-300 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-[#d8c3a5] ${
-                        isSelected
-                          ? "bg-white/[0.03] text-[#f5f3ef]"
-                          : "text-[#f5f3ef]/60 hover:text-[#f5f3ef]/90"
-                      }`}
-                    >
-                      <span className="font-serif text-sm text-[#d8c3a5]/85">0{index + 1}</span>
-                      <span className="font-serif text-2xl leading-tight sm:text-3xl">{journey.title}</span>
-                      <span
-                        aria-hidden="true"
-                        className={`ml-auto h-2.5 w-2.5 shrink-0 rounded-full border border-[#d8c3a5] transition-colors ${
-                          isSelected ? "bg-[#d8c3a5]" : "bg-transparent"
-                        }`}
+        {/* Staggered 3-Card Overlap Showcase */}
+        <div className="mt-16 grid grid-cols-1 items-end gap-8 lg:grid-cols-3 lg:gap-7">
+          {pillars.map((pillar) => (
+            <div key={pillar.id} className={pillar.elevated ? "lg:-mt-6" : ""}>
+              <article className="group relative flex flex-col">
+                <MovingFrame
+                  tone="dark"
+                  tilt3d
+                  maxTilt={2.5}
+                  showBeam
+                  showBrackets
+                  active={pillar.elevated}
+                  frameLabel={pillar.label}
+                  className={
+                    pillar.elevated ? "h-[360px] sm:h-[395px]" : "h-[320px] sm:h-[355px]"
+                  }
+                  innerClassName="bg-[#080D18]"
+                >
+                  <div className="flex h-full w-full items-center justify-center bg-[#080D18] pb-16 pt-4">
+                    <div className="relative aspect-square h-full max-w-full">
+                      <ServicesPanelScene
+                        serviceId={pillar.id}
+                        variant={pillar.id === "ai-engineering" ? "guardrails" : "default"}
                       />
                     </div>
-                  </label>
-                );
-              })}
+                  </div>
+                </MovingFrame>
+
+                {/* Overlapping Elevated White Card tucked over bottom 25% of 3D stage */}
+                <div className="relative z-20 mx-4 -mt-16 rounded-xl border border-[#0f1736]/8 bg-white p-6 shadow-[0_20px_50px_rgba(15,23,54,0.12)] transition-transform duration-300 group-hover:-translate-y-1 sm:mx-5">
+                  <h3 className="text-2xl font-semibold text-[#0f1736]">{pillar.title}</h3>
+                  <p className="mt-3 text-sm leading-6 text-[#4a5574]">{pillar.summary}</p>
+                  <Link
+                    href={pillar.href}
+                    className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1e185c] underline decoration-[#1e185c]/45 underline-offset-4 transition-colors hover:text-[#4b6eff] hover:decoration-[#4b6eff]"
+                  >
+                    <span>Learn More</span>
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
+              </article>
             </div>
-          </fieldset>
-
-          <MovingFrame
-            tone="dark"
-            tilt3d={false}
-            showBeam
-            showBrackets
-            active
-            className="mt-8"
-            innerClassName="bg-[#14171b]/70 p-6 sm:p-8"
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={selectedJourney.id}
-                className="border-l border-[#d8c3a5]/55 pl-5 sm:pl-6"
-                initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reducedMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
-                transition={reducedMotion ? { duration: 0 } : { duration: 0.3, ease: "easeOut" }}
-              >
-                <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#d8c3a5]">
-                  Recommended services
-                </p>
-                <ul className="mt-4 space-y-2">
-                  {selectedJourney.recommendedServices.map((service) => (
-                    <li key={service} className="text-sm leading-6 text-[#f5f3ef]/80">
-                      {service}
-                    </li>
-                  ))}
-                </ul>
-
-                <p className="mt-6 max-w-xl font-serif text-2xl leading-snug text-[#f5f3ef]">
-                  {selectedJourney.firstStep}
-                </p>
-
-                <button
-                  type="button"
-                  onClick={handleTalkToUs}
-                  suppressHydrationWarning
-                  className="mt-7 inline-flex min-h-12 items-center justify-center rounded-full border border-[#e5d2b5]/65 bg-[#d8c3a5] px-6 py-3 text-sm font-semibold text-[#090a0c] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#e5d2b5]"
-                >
-                  Book a free consultation
-                </button>
-              </motion.div>
-            </AnimatePresence>
-          </MovingFrame>
+          ))}
         </div>
       </div>
     </section>

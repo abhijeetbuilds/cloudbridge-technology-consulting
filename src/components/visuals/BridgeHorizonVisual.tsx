@@ -1,39 +1,25 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { WebGLGuard } from "@/components/3d/WebGLGuard";
-
-const BridgeHorizonCanvas = dynamic(
-  () => import("@/components/3d/BridgeHorizonScene"),
-  { ssr: false }
-);
-
-function BridgeHorizonFallbackSvg() {
-  return (
-    <svg
-      viewBox="0 0 800 320"
-      fill="none"
-      stroke="rgba(216,195,165,0.2)"
-      strokeWidth="1"
-      className="h-full w-full"
-      aria-hidden="true"
-    >
-      <rect x="80" y="60" width="640" height="200" rx="16" />
-      <rect x="140" y="90" width="520" height="140" rx="12" />
-      <rect x="200" y="120" width="400" height="80" rx="8" />
-    </svg>
-  );
-}
-
 export function BridgeHorizonVisual() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 opacity-45"
+      className="pointer-events-none absolute inset-0 opacity-65"
     >
-      <WebGLGuard fallback={<BridgeHorizonFallbackSvg />}>
-        <BridgeHorizonCanvas />
-      </WebGLGuard>
+      <svg
+        viewBox="0 0 800 320"
+        fill="none"
+        stroke="rgba(125,152,255,0.34)"
+        strokeWidth="1.2"
+        className="h-full w-full"
+        aria-hidden="true"
+      >
+        <rect x="80" y="56" width="640" height="208" rx="18" />
+        <rect x="140" y="88" width="520" height="144" rx="14" />
+        <rect x="205" y="120" width="390" height="80" rx="10" />
+        <line x1="80" y1="224" x2="720" y2="224" strokeDasharray="4 6" />
+        <circle cx="400" cy="160" r="4" fill="#7d98ff" stroke="none" />
+      </svg>
     </div>
   );
 }

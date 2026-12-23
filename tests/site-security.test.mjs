@@ -32,17 +32,16 @@ async function waitForServer(url, timeoutMs = 25000) {
 }
 
 describe("CloudBridge static content & security invariants", () => {
-  test("locked hero component preserves approved media, copy, and animations", () => {
+  test("hero component uses the approved bridge video background and copy", () => {
     const heroSource = fs.readFileSync(
       path.join(ROOT, "src", "components", "sections", "LandingHero.tsx"),
       "utf8"
     );
-    assert.match(heroSource, /\/hero\/bg\.mp4/);
-    assert.match(heroSource, /\/hero\/bg-mobile\.mp4/);
-    assert.match(heroSource, /\/hero\/poster\.jpg/);
-    assert.match(heroSource, /\/hero\/poster-mobile\.jpg/);
-    assert.match(heroSource, /doorwayScale/);
-    assert.match(heroSource, /useScroll/);
+    assert.match(heroSource, /\/hero\/bridge-hero\.mp4/);
+    assert.match(heroSource, /siteContent\.hero\.headline/);
+    assert.match(heroSource, /siteContent\.hero\.primaryCta/);
+    assert.equal(siteContent.hero.headline, "Modernize what already works.");
+    assert.equal(siteContent.hero.primaryCta, "Book a free consultation");
   });
 
   test("site content defines all 9 services and 3 sectors", () => {

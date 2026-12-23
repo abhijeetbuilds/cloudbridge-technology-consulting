@@ -1,9 +1,10 @@
 "use client";
 
+import { ArrowUpRight } from "lucide-react";
 import { FormEvent, useEffect, useMemo, useState } from "react";
-import { BlurFade } from "@/components/effects/BlurFade";
+import SplitText from "@/components/SplitText";
 import { MagneticButton } from "@/components/interactive/Magnetic";
-import { HeadingReveal } from "@/components/sections/HeadingReveal";
+import { Badge } from "@/components/ui/Badge";
 import { MovingFrame } from "@/components/ui/MovingFrame";
 
 type NeedOption =
@@ -174,34 +175,44 @@ export function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      data-nav-theme="light"
-      className="scroll-mt-28 bg-[#faf9f7] py-24 sm:py-28 lg:py-32"
+      className="scroll-mt-24 bg-white py-24 text-[#0f1736] sm:py-28"
     >
-      <div className="mx-auto grid w-full max-w-[1320px] grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:gap-20 lg:px-12">
+      <div className="mx-auto grid w-full max-w-[1280px] grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-16 lg:px-10">
         <div className="max-w-xl lg:sticky lg:top-28 lg:self-start">
-          <p className="mb-5 text-xs font-medium uppercase tracking-[0.28em] text-[#7a5f2e]">
-            Contact
+          <Badge variant="indigo">Contact</Badge>
+          <h2
+            id="contact-heading"
+            className="mt-4 text-4xl font-medium leading-[1.08] text-[#0f1736] [text-wrap:balance] sm:text-5xl"
+          >
+            <SplitText
+              tag="span"
+              text="Tell us what you need"
+              splitType="words"
+              effect="rise"
+              mask
+              delay={45}
+              duration={0.68}
+            />
+          </h2>
+          <p className="mt-4 text-sm leading-7 text-[#4a5574] sm:text-base">
+            Book a focused 1-hour architectural consultation with our senior engineers—no sales pressure,
+            just practical next steps.
           </p>
-          <HeadingReveal>
-            <h2 id="contact-heading" className="text-5xl leading-[0.98] text-[#14110d] [text-wrap:balance] sm:text-6xl">
-              Tell us what you need
-            </h2>
-          </HeadingReveal>
         </div>
 
-        <BlurFade>
+        <div>
           <MovingFrame
             tone="light"
             tilt3d={false}
             showBeam={false}
             showBrackets
             spotlight
-            innerClassName="bg-white/80 px-6 py-8 sm:px-9 sm:py-10"
+            innerClassName="bg-[#f8f9fd] px-6 py-8 sm:px-9 sm:py-10"
           >
             <form noValidate onSubmit={onSubmit}>
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="contact-name" className="text-sm font-medium text-[#5a5249]">
+                  <label htmlFor="contact-name" className="text-sm font-medium text-[#0f1736]">
                     Name
                   </label>
                   <input
@@ -215,7 +226,7 @@ export function ContactSection() {
                     onChange={(event) =>
                       setForm((current) => ({ ...current, name: event.target.value }))
                     }
-                    className="mt-2 h-12 w-full rounded-sm border-0 border-b border-[rgba(20,17,13,0.22)] bg-transparent px-1 text-sm text-[#14110d] placeholder:text-[#5a5249]/70 focus:border-[#7a5f2e]"
+                    className="mt-2 h-12 w-full rounded-lg border border-[#0f1736]/15 bg-white px-3.5 text-sm text-[#0f1736] placeholder:text-[#4a5574]/70 focus:border-[#4b6eff]"
                   />
                   {errors.name ? (
                     <p className="mt-2 text-xs font-medium text-[#9f1239]">{errors.name}</p>
@@ -223,7 +234,7 @@ export function ContactSection() {
                 </div>
 
                 <div>
-                  <label htmlFor="contact-work-email" className="text-sm font-medium text-[#5a5249]">
+                  <label htmlFor="contact-work-email" className="text-sm font-medium text-[#0f1736]">
                     Work email
                   </label>
                   <input
@@ -237,7 +248,7 @@ export function ContactSection() {
                     onChange={(event) =>
                       setForm((current) => ({ ...current, workEmail: event.target.value }))
                     }
-                    className="mt-2 h-12 w-full rounded-sm border-0 border-b border-[rgba(20,17,13,0.22)] bg-transparent px-1 text-sm text-[#14110d] placeholder:text-[#5a5249]/70 focus:border-[#7a5f2e]"
+                    className="mt-2 h-12 w-full rounded-lg border border-[#0f1736]/15 bg-white px-3.5 text-sm text-[#0f1736] placeholder:text-[#4a5574]/70 focus:border-[#4b6eff]"
                   />
                   {errors.workEmail ? (
                     <p className="mt-2 text-xs font-medium text-[#9f1239]">{errors.workEmail}</p>
@@ -245,7 +256,7 @@ export function ContactSection() {
                 </div>
 
                 <div>
-                  <label htmlFor="contact-company" className="text-sm font-medium text-[#5a5249]">
+                  <label htmlFor="contact-company" className="text-sm font-medium text-[#0f1736]">
                     Company
                   </label>
                   <input
@@ -259,7 +270,7 @@ export function ContactSection() {
                     onChange={(event) =>
                       setForm((current) => ({ ...current, company: event.target.value }))
                     }
-                    className="mt-2 h-12 w-full rounded-sm border-0 border-b border-[rgba(20,17,13,0.22)] bg-transparent px-1 text-sm text-[#14110d] placeholder:text-[#5a5249]/70 focus:border-[#7a5f2e]"
+                    className="mt-2 h-12 w-full rounded-lg border border-[#0f1736]/15 bg-white px-3.5 text-sm text-[#0f1736] placeholder:text-[#4a5574]/70 focus:border-[#4b6eff]"
                   />
                   {errors.company ? (
                     <p className="mt-2 text-xs font-medium text-[#9f1239]">{errors.company}</p>
@@ -267,7 +278,7 @@ export function ContactSection() {
                 </div>
 
                 <div>
-                  <label htmlFor="contact-need" className="text-sm font-medium text-[#5a5249]">
+                  <label htmlFor="contact-need" className="text-sm font-medium text-[#0f1736]">
                     What do you need?
                   </label>
                   <select
@@ -282,7 +293,7 @@ export function ContactSection() {
                         need: event.target.value as NeedOption,
                       }))
                     }
-                    className="mt-2 h-12 w-full rounded-sm border-0 border-b border-[rgba(20,17,13,0.22)] bg-transparent px-1 text-sm text-[#14110d] focus:border-[#7a5f2e]"
+                    className="mt-2 h-12 w-full rounded-lg border border-[#0f1736]/15 bg-white px-3.5 text-sm text-[#0f1736] focus:border-[#4b6eff]"
                   >
                     {needs.map((need) => (
                       <option key={need.value} value={need.value}>
@@ -293,8 +304,8 @@ export function ContactSection() {
                 </div>
               </div>
 
-              <div className="mt-6">
-                <label htmlFor="contact-message" className="text-sm font-medium text-[#5a5249]">
+              <div className="mt-5">
+                <label htmlFor="contact-message" className="text-sm font-medium text-[#0f1736]">
                   Message
                 </label>
                 <textarea
@@ -307,9 +318,9 @@ export function ContactSection() {
                   onChange={(event) =>
                     setForm((current) => ({ ...current, message: event.target.value }))
                   }
-                  rows={6}
+                  rows={5}
                   placeholder={messageHint}
-                  className="mt-2 w-full rounded-xl border border-[rgba(20,17,13,0.18)] bg-white px-4 py-3 text-sm text-[#14110d] placeholder:text-[#5a5249]/70 focus:border-[#7a5f2e]"
+                  className="mt-2 w-full rounded-xl border border-[#0f1736]/15 bg-white px-4 py-3 text-sm text-[#0f1736] placeholder:text-[#4a5574]/70 focus:border-[#4b6eff]"
                 />
                 <div className="mt-2 flex items-center justify-between">
                   {errors.message ? (
@@ -317,7 +328,7 @@ export function ContactSection() {
                   ) : (
                     <span />
                   )}
-                  <p className="text-xs text-[#5a5249]/80">
+                  <p className="text-xs text-[#4a5574]">
                     {messageLength}/{MAX_MESSAGE_LENGTH}
                   </p>
                 </div>
@@ -357,20 +368,21 @@ export function ContactSection() {
               ) : null}
 
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-xs leading-5 text-[#5a5249]/90">
+                <p className="text-xs leading-5 text-[#4a5574]">
                   We use this information only to respond to your request. No marketing spam.
                 </p>
                 <MagneticButton
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex h-14 items-center justify-center rounded-full bg-[#14110d] px-8 text-sm font-semibold text-[#f5f3ef] transition-all duration-300 hover:-translate-y-0.5 hover:bg-black disabled:cursor-not-allowed disabled:opacity-70"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] bg-[#111318] px-7 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1e263d] disabled:cursor-not-allowed disabled:opacity-70"
                 >
-                  {isSubmitting ? "Sending..." : "Send message"}
+                  <span>{isSubmitting ? "Sending..." : "Send message"}</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </MagneticButton>
               </div>
             </form>
           </MovingFrame>
-        </BlurFade>
+        </div>
       </div>
     </section>
   );

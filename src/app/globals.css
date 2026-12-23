@@ -1,26 +1,28 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #060606;
-  --obsidian: #090a0c;
-  --graphite: #14171b;
-  --bg-alt: #090a0c;
-  --surface: #14171b;
-  --text: #f5f3ef;
-  --text-soft: #a6a6a6;
-  --accent: #d8c3a5;
-  --line: rgba(255, 255, 255, 0.1);
-  --card: rgba(255, 255, 255, 0.04);
-  --card-border: rgba(255, 255, 255, 0.1);
+  --bg: #07090f;
+  --bg-alt: #0b0e17;
+  --surface: #121726;
+  --text: #ffffff;
+  --text-soft: #b8c2db;
+  --accent: #4b6eff;
+  --accent-deep: #1e185c;
+  --slate-band: #dce4f0;
+  --periwinkle-band: #eceff8;
+  --ink: #0f1736;
+  --ink-soft: #4a5574;
+  --line: rgba(255, 255, 255, 0.12);
+  --card: #ffffff;
+  --card-border: rgba(15, 23, 54, 0.09);
 
   --color-background: var(--bg);
   --color-foreground: var(--text);
   --color-surface: var(--surface);
-  --color-nav: rgba(9, 10, 12, 0.72);
+  --color-nav: rgba(255, 255, 255, 0.82);
   --color-text-muted: var(--text-soft);
-  --color-text-subtle: #8c8c8c;
+  --color-text-subtle: #647093;
 
-  /* Spacing scale */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -33,7 +35,8 @@
 
 @theme inline {
   --font-sans: var(--font-inter);
-  --font-serif: var(--font-instrument-serif);
+  --font-display: var(--font-jakarta);
+  --font-serif: var(--font-jakarta);
 
   --color-bg: var(--bg);
   --color-bg-alt: var(--bg-alt);
@@ -42,127 +45,50 @@
   --color-text-soft: var(--text-soft);
   --color-accent: var(--accent);
   --color-line: var(--line);
-  --color-obsidian: #090a0c;
-  --color-graphite: #14171b;
-  --color-champagne: #d8c3a5;
-  --color-warm-white: #f5f3ef;
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-slate-band: var(--slate-band);
+  --color-periwinkle-band: var(--periwinkle-band);
+  --color-indigo-deep: var(--accent-deep);
   --color-background: var(--color-background);
   --color-foreground: var(--color-foreground);
   --color-nav: var(--color-nav);
   --color-text-muted: var(--color-text-muted);
   --color-text-subtle: var(--color-text-subtle);
-  --spacing-1: var(--space-1);
-  --spacing-2: var(--space-2);
-  --spacing-3: var(--space-3);
-  --spacing-4: var(--space-4);
-  --spacing-6: var(--space-6);
-  --spacing-8: var(--space-8);
-  --spacing-12: var(--space-12);
-  --spacing-16: var(--space-16);
 }
 
 html {
   scroll-behavior: smooth;
   overflow-x: clip;
-  color-scheme: dark;
+  color-scheme: light dark;
 }
 
 body {
-  background: var(--bg);
-  color: var(--text);
+  background: #ffffff;
+  color: #0f1736;
   font-family: var(--font-inter), sans-serif;
   overflow-x: clip;
 }
 
 .theme-light {
-  --bg: #faf9f7;
-  --bg-alt: #f2efe9;
+  --bg: #ffffff;
+  --bg-alt: #eceff8;
   --surface: #ffffff;
-  --text: #14110d;
-  --text-soft: #5a5249;
-  --accent: #7a5f2e;
-  --line: rgba(20, 17, 13, 0.11);
+  --text: #0f1736;
+  --text-soft: #4a5574;
+  --accent: #4b6eff;
+  --line: rgba(15, 23, 54, 0.1);
   --card: #ffffff;
-  --card-border: rgba(20, 17, 13, 0.11);
-}
-
-section[aria-label="Ask CloudBridge"] {
-  --bg: #faf9f7;
-  --bg-alt: #f2efe9;
-  --surface: #ffffff;
-  --text: #14110d;
-  --text-soft: #5a5249;
-  --accent: #7a5f2e;
-  --line: rgba(20, 17, 13, 0.1);
-  margin-top: -2.5rem;
-  position: relative;
-  z-index: 10;
-  border-top-left-radius: 2.5rem;
-  border-top-right-radius: 2.5rem;
-  background: #faf9f7;
-}
-
-section[aria-label="Ask CloudBridge"]::before {
-  display: none;
-}
-
-section[aria-label="Ask CloudBridge"] > div > div {
-  background: #ffffff !important;
-  border-color: rgba(20, 17, 13, 0.1) !important;
-  box-shadow: 0 10px 40px rgba(20, 17, 13, 0.06) !important;
-}
-
-section[aria-label="Ask CloudBridge"] input {
-  background: #ffffff !important;
-  border-color: rgba(20, 17, 13, 0.1) !important;
-  color: #14110d !important;
-}
-
-section[aria-label="Ask CloudBridge"] input::placeholder {
-  color: rgba(90, 82, 73, 0.72) !important;
-}
-
-section[aria-label="Ask CloudBridge"] button {
-  border-color: rgba(20, 17, 13, 0.1) !important;
-  background: #ffffff !important;
-  color: #5a5249 !important;
-}
-
-section[aria-label="Ask CloudBridge"] button:hover {
-  border-color: rgba(20, 17, 13, 0.18) !important;
-  color: #14110d !important;
+  --card-border: rgba(15, 23, 54, 0.09);
 }
 
 @layer base {
   h1,
   h2,
   h3 {
-    font-family: var(--font-instrument-serif), serif;
-    font-weight: 400;
-    letter-spacing: -0.015em;
-    word-spacing: 0.04em;
+    font-family: var(--font-jakarta), var(--font-inter), sans-serif;
+    letter-spacing: -0.025em;
   }
-}
-
-main > section + section {
-  position: relative;
-}
-
-main > section + section::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: min(1200px, calc(100% - 2rem));
-  height: 1px;
-  transform: translateX(-50%);
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(216, 195, 165, 0.25),
-    transparent
-  );
-  pointer-events: none;
 }
 
 a,
@@ -174,116 +100,28 @@ textarea {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
+  outline: 2px solid #4b6eff;
+  outline-offset: 3px;
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--bg);
+  background: #4b6eff;
+  color: #ffffff;
 }
 
-.glass-surface {
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  background: rgba(9, 10, 12, 0.84);
-  box-shadow:
-    0 14px 42px rgba(0, 0, 0, 0.34),
-    inset 0 1px rgba(216, 195, 165, 0.08);
-  -webkit-backdrop-filter: blur(18px) saturate(125%);
-  backdrop-filter: blur(18px) saturate(125%);
+.glass-nav-pill {
+  background: rgba(8, 16, 36, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 14px 40px rgba(4, 9, 24, 0.42);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
 }
 
-.glass-surface-light {
-  border-color: rgba(20, 17, 13, 0.1);
-  background: rgba(255, 255, 255, 0.72);
-  box-shadow:
-    0 12px 40px rgba(20, 17, 13, 0.08),
-    inset 0 1px rgba(255, 255, 255, 0.7);
-}
-
-@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  .glass-surface {
-    background: rgba(9, 10, 12, 0.96);
-  }
-
-  .glass-surface-light {
-    background: rgba(255, 255, 255, 0.96);
-  }
-}
-
-.hero-ambient {
-  position: absolute;
-  inset: 0;
-  opacity: 0.58;
-  background:
-    radial-gradient(circle at 72% 34%, rgba(216, 195, 165, 0.14), transparent 20%),
-    radial-gradient(circle at 82% 68%, rgba(122, 95, 46, 0.1), transparent 24%);
-  animation: hero-ambient-drift 12s ease-in-out infinite alternate;
-  pointer-events: none;
-}
-
-.hero-glass-static {
-  border: 1px solid rgba(255, 248, 237, 0.26);
-  border-radius: 9999px;
-  background:
-    radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.66), transparent 20%),
-    radial-gradient(circle at 70% 70%, rgba(216, 195, 165, 0.24), transparent 32%),
-    radial-gradient(circle at 52% 52%, rgba(242, 231, 215, 0.2), rgba(216, 195, 165, 0.05) 54%, transparent 76%);
-  box-shadow:
-    inset 10px 8px 26px rgba(255, 255, 255, 0.11),
-    inset -10px -12px 24px rgba(216, 195, 165, 0.1),
-    0 10px 34px rgba(216, 195, 165, 0.08);
-  -webkit-backdrop-filter: blur(2px);
-  backdrop-filter: blur(2px);
-}
-
-.motion-dot-pattern {
-  pointer-events: none;
-  mask-image: radial-gradient(circle at 64% 38%, rgba(0, 0, 0, 0.95), transparent 72%);
-  animation: motion-dot-drift 20s linear infinite;
-}
-
-@keyframes motion-dot-drift {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0.6%, -0.5%, 0);
-  }
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-.glass-card-dark {
-  background:
-    linear-gradient(140deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015)),
-    rgba(20, 23, 27, 0.72);
-  box-shadow:
-    0 14px 36px rgba(0, 0, 0, 0.26),
-    inset 0 1px rgba(255, 255, 255, 0.06);
-  -webkit-backdrop-filter: blur(14px) saturate(118%);
-  backdrop-filter: blur(14px) saturate(118%);
-}
-
-.glass-card-light {
-  background:
-    linear-gradient(140deg, rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.62)),
-    rgba(255, 255, 255, 0.68);
-  box-shadow:
-    0 12px 34px rgba(20, 17, 13, 0.07),
-    inset 0 1px rgba(255, 255, 255, 0.85);
-  -webkit-backdrop-filter: blur(12px) saturate(112%);
-  backdrop-filter: blur(12px) saturate(112%);
-}
-
-@keyframes hero-ambient-drift {
-  0% {
-    transform: scale(1) translate3d(0, 0, 0);
-  }
-  100% {
-    transform: scale(1.04) translate3d(-1.5%, 1%, 0);
-  }
+.glass-nav-hero-pill {
+  background: rgba(226, 233, 246, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  backdrop-filter: blur(14px) saturate(135%);
 }
 
 @keyframes border-beam-spin {
@@ -301,10 +139,10 @@ textarea {
     opacity: 0;
   }
   15% {
-    opacity: 0.55;
+    opacity: 0.6;
   }
   85% {
-    opacity: 0.55;
+    opacity: 0.6;
   }
   100% {
     transform: translate3d(200%, 0, 0);
@@ -343,9 +181,9 @@ textarea {
   inset: -1px;
   border-radius: inherit;
   background: radial-gradient(
-    220px circle at var(--mx) var(--my),
-    rgba(216, 195, 165, 0.11),
-    rgba(216, 195, 165, 0) 72%
+    240px circle at var(--mx) var(--my),
+    rgba(75, 110, 255, 0.08),
+    rgba(75, 110, 255, 0) 72%
   );
   opacity: var(--spotlight-opacity);
   transition: opacity 180ms ease-out;
@@ -360,10 +198,10 @@ textarea {
   border-radius: inherit;
   padding: 1px;
   background: radial-gradient(
-    210px circle at var(--mx) var(--my),
-    rgba(216, 195, 165, 0.45),
-    rgba(122, 95, 46, 0.06) 40%,
-    rgba(122, 95, 46, 0) 75%
+    220px circle at var(--mx) var(--my),
+    rgba(75, 110, 255, 0.42),
+    rgba(30, 24, 92, 0.06) 45%,
+    rgba(75, 110, 255, 0) 75%
   );
   opacity: var(--spotlight-opacity);
   transition: opacity 180ms ease-out;
@@ -386,9 +224,7 @@ textarea {
 }
 
 .tech-marquee:hover .tech-marquee-track,
-.tech-marquee:focus-within .tech-marquee-track,
-.tech-marquee.group:hover .tech-marquee-track,
-.tech-marquee.group:focus-within .tech-marquee-track {
+.tech-marquee:focus-within .tech-marquee-track {
   animation-play-state: paused;
 }
 
@@ -407,8 +243,6 @@ textarea {
   }
 
   .tech-marquee-track,
-  .hero-ambient,
-  .motion-dot-pattern,
   .border-beam-rotator,
   .frame-scan-line {
     animation: none;

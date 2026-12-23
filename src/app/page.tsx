@@ -4,11 +4,11 @@ import { CaseStudiesSection } from "@/components/sections/CaseStudiesSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { EngagementsSection } from "@/components/sections/EngagementsSection";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
-import { LandingHero } from "@/components/sections/LandingHero";
+import { HeroHighlightsSection } from "@/components/sections/HeroHighlightsSection";
 import { InsightsSection } from "@/components/sections/InsightsSection";
 import { JourneySelectorSection } from "@/components/sections/JourneySelectorSection";
+import { LandingHero } from "@/components/sections/LandingHero";
 import { SectorsSection } from "@/components/sections/SectorsSection";
-import { SectorsStrip } from "@/components/sections/SectorsStrip";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { StatsSection } from "@/components/sections/StatsSection";
 import { TechMarquee } from "@/components/sections/TechMarquee";
@@ -40,26 +40,20 @@ export default function Home() {
         }}
       />
       <LandingHero />
-      <SectorsStrip />
+      <HeroHighlightsSection />
+      <EngagementsSection />
       <JourneySelectorSection />
+      <ServicesSection />
+      <SectorsSection />
       <TechMarquee />
-      <div className="theme-light">
-        <ServicesSection />
-        <SectorsSection />
-      </div>
       <StatsSection />
-      <div className="theme-light">
-        <ApproachSection />
-        <AboutSection />
-        {SHOW_CASE_STUDIES ? <CaseStudiesSection /> : null}
-        <EngagementsSection />
-        <TrainingSection />
-        {SHOW_INSIGHTS ? <InsightsSection /> : null}
-      </div>
+      <ApproachSection />
+      <TrainingSection />
+      <AboutSection />
+      {SHOW_CASE_STUDIES ? <CaseStudiesSection /> : null}
+      {SHOW_INSIGHTS ? <InsightsSection /> : null}
       <FinalCtaSection />
-      <div className="theme-light">
-        <ContactSection />
-      </div>
+      <ContactSection />
     </>
   );
 }

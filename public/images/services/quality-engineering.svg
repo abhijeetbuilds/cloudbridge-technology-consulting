@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" fill="none">
+  <defs>
+    <linearGradient id="qe-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#192647"/>
+      <stop offset="100%" stop-color="#090f20"/>
+    </linearGradient>
+  </defs>
+  <rect x="112" y="88" width="416" height="244" rx="22" fill="url(#qe-dark)" stroke="#7d98ff" stroke-width="2.2"/>
+  <!-- Automated test tracks -->
+  <rect x="150" y="132" width="268" height="32" rx="10" fill="#0f1936" stroke="#7d98ff" stroke-opacity="0.5"/>
+  <rect x="150" y="194" width="268" height="32" rx="10" fill="#0f1936" stroke="#7d98ff" stroke-opacity="0.5"/>
+  <rect x="150" y="256" width="268" height="32" rx="10" fill="#0f1936" stroke="#d8c3a5" stroke-opacity="0.6"/>
+  <rect x="150" y="132" width="220" height="32" rx="10" fill="#4b6eff" fill-opacity="0.75"/>
+  <rect x="150" y="194" width="244" height="32" rx="10" fill="#4b6eff" fill-opacity="0.75"/>
+  <rect x="150" y="256" width="210" height="32" rx="10" fill="#d8c3a5" fill-opacity="0.8"/>
+  <!-- Pass Check Badges -->
+  <circle cx="464" cy="148" r="18" fill="#4b6eff"/>
+  <path d="M456 148 L462 154 L473 142" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="464" cy="210" r="18" fill="#4b6eff"/>
+  <path d="M456 210 L462 216 L473 204" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="464" cy="272" r="18" fill="#d8c3a5"/>
+  <path d="M456 272 L462 278 L473 266" stroke="#090f20" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

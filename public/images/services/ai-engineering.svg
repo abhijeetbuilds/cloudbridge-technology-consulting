@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" fill="none">
+  <defs>
+    <linearGradient id="ai-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a2749"/>
+      <stop offset="100%" stop-color="#090f20"/>
+    </linearGradient>
+  </defs>
+  <!-- Left & Right Guardrail Brackets -->
+  <path d="M168 96 H122 V324 H168" stroke="#d8c3a5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M472 96 H518 V324 H472" stroke="#d8c3a5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Central RAG & MCP Cube Core -->
+  <rect x="206" y="108" width="228" height="204" rx="24" fill="url(#ai-dark)" stroke="#7d98ff" stroke-width="2.4"/>
+  <circle cx="320" cy="210" r="56" fill="#0d1734" stroke="#7d98ff" stroke-width="2"/>
+  <circle cx="320" cy="210" r="26" fill="#4b6eff"/>
+  <circle cx="246" cy="148" r="8" fill="#d8c3a5"/>
+  <circle cx="394" cy="148" r="8" fill="#d8c3a5"/>
+  <circle cx="246" cy="272" r="8" fill="#7d98ff"/>
+  <circle cx="394" cy="272" r="8" fill="#7d98ff"/>
+</svg>

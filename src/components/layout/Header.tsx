@@ -1,18 +1,19 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
+import { Menu, Sparkles, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { SHOW_INSIGHTS, SITE_CONTACT } from "@/config/site";
 import { MagneticLink } from "@/components/interactive/Magnetic";
-import { GlassSurface } from "@/components/ui/GlassSurface";
 import { siteContent } from "@/data/siteContent";
 import { cn } from "@/lib/utils";
 
 const baseNavItems = [
   { id: "services", label: "Services", href: "#services" },
   { id: "sectors", label: "Sectors", href: "#sectors" },
+  { id: "approach", label: "Approach", href: "#approach" },
   { id: "about", label: "About", href: "#about" },
   { id: "training", label: "Training", href: "#training" },
 ];
@@ -26,41 +27,37 @@ export function Header() {
   const isHome = pathname === "/";
   const reducedMotion = Boolean(useReducedMotion());
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
 
   const headerContainerRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-
   const bookingUrl = SITE_CONTACT.bookingUrl;
 
   useEffect(() => {
-    if (!isHome) {
-      return;
-    }
-
-    const sectionIds = navItems.map((item) => item.id);
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => Boolean(el));
-
-    if (elements.length === 0) {
-      return;
-    }
-
     const handleScroll = () => {
+      const scrolled = !isHome || window.scrollY > 80;
+      setIsScrolled((prev) => (prev === scrolled ? prev : scrolled));
+
+      if (!isHome) {
+        return;
+      }
+
       const scrollMarker = window.scrollY + window.innerHeight * 0.35;
       let currentActive = "";
 
-      for (const el of elements) {
+      for (const item of navItems) {
+        const el = document.getElementById(item.id);
+        if (!el) continue;
         const top = el.offsetTop;
         const bottom = top + el.offsetHeight;
         if (scrollMarker >= top && scrollMarker < bottom) {
-          currentActive = el.id;
+          currentActive = item.id;
           break;
         }
       }
 
-      if (!currentActive && window.scrollY < 320) {
+      if (!currentActive && window.scrollY < 280) {
         currentActive = "";
       }
 
@@ -105,42 +102,88 @@ export function Header() {
     isHome ? anchorHref : `/${anchorHref}`;
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-2.5 pt-4 sm:px-6 lg:px-10">
-      <div ref={headerContainerRef} className="relative mx-auto w-full max-w-[1160px]">
-        <GlassSurface
-          tone="dark"
-          className="flex min-h-14 items-center justify-between gap-1.5 rounded-full border border-white/12 bg-[#090a0c]/85 px-2 text-[#f5f3ef] sm:min-h-16 sm:gap-4 sm:px-4"
+    <header className="fixed inset-x-0 top-0 z-50 px-2.5 pt-3.5 sm:px-6 lg:px-10">
+      <div ref={headerContainerRef} className="relative mx-auto w-full max-w-[1320px]">
+        <div
+          className={cn(
+            "flex min-h-14 items-center justify-between gap-2 rounded-full px-2 py-1.5 transition-all duration-300 sm:min-h-16 sm:px-3",
+            isScrolled
+              ? "glass-nav-pill"
+              : "bg-transparent"
+          )}
         >
-          <Link
-            href={resolveHref("#top")}
-            className="flex min-h-11 shrink-0 items-center gap-1.5 rounded-full pl-0.5 text-[0.8125rem] font-semibold tracking-wide text-[#f5f3ef] transition-colors hover:text-[#d8c3a5] sm:gap-2.5 sm:pl-1 sm:text-base"
-            onClick={() => setMenuOpen(false)}
-          >
-            <span
-              aria-hidden="true"
-              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#d8c3a5]/45 bg-[#14171b] text-[0.6rem] font-semibold tracking-[0.08em] text-[#d8c3a5] sm:h-9 sm:w-9 sm:text-[0.65rem]"
+          {/* Left cluster: Hamburger drawer button + Brand wordmark */}
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+            <button
+              ref={menuButtonRef}
+              type="button"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-navigation"
+              onClick={() => setMenuOpen((open) => !open)}
+              className={cn(
+                "inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors",
+                isScrolled
+                  ? "border-white/15 bg-white/10 text-white shadow-sm hover:border-white/30 hover:bg-white/15"
+                  : "border-white/25 bg-white text-[#0f1736] shadow-md hover:bg-[#eef2ff]"
+              )}
             >
-              CB
-            </span>
-            <span className="whitespace-nowrap">CloudBridge</span>
-          </Link>
+              {menuOpen ? (
+                <X className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Menu className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
 
-          <nav aria-label="Primary Navigation" className="hidden lg:block">
-            <ul className="flex items-center gap-7">
+            <Link
+              href={resolveHref("#top")}
+              onClick={() => setMenuOpen(false)}
+              className="flex min-h-11 items-center gap-2 rounded-full pr-1 text-[0.95rem] font-semibold tracking-tight text-white transition-colors hover:text-[#c7d6ff] sm:text-lg"
+            >
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-[0.62rem] font-bold tracking-[0.06em]",
+                  isScrolled
+                    ? "border-white/25 bg-white/10 text-white"
+                    : "border-white/35 bg-white/15 text-white"
+                )}
+              >
+                CB
+              </span>
+              <span className="whitespace-nowrap">CloudBridge</span>
+            </Link>
+          </div>
+
+          {/* Center frosted navigation pill (desktop) */}
+          <nav
+            aria-label="Primary Navigation"
+            className={cn(
+              "hidden rounded-full px-5 py-1 transition-all duration-300 lg:block",
+              isScrolled
+                ? "border border-white/12 bg-white/[0.06]"
+                : "glass-nav-hero-pill"
+            )}
+          >
+            <ul className="flex items-center gap-6">
               {navItems.map((item) => {
                 const isActive =
                   (isHome && activeSection === item.id) ||
                   (!isHome && pathname.startsWith(`/${item.id}`));
 
                 return (
-                  <li key={item.label} className="relative py-1">
+                  <li key={item.label} className="relative">
                     <Link
                       href={resolveHref(item.href)}
                       className={cn(
-                        "relative inline-flex min-h-11 items-center rounded-sm px-1 text-sm font-medium transition-colors duration-300",
-                        isActive
-                          ? "text-[#d8c3a5]"
-                          : "text-[#f5f3ef]/80 hover:text-[#f5f3ef]"
+                        "relative inline-flex min-h-10 items-center rounded-sm px-1 text-sm font-medium transition-colors duration-200",
+                        isScrolled
+                          ? isActive
+                            ? "text-white"
+                            : "text-white/80 hover:text-white"
+                          : isActive
+                            ? "text-[#17469e]"
+                            : "text-[#0f1736]/85 hover:text-[#17469e]"
                       )}
                     >
                       {item.label}
@@ -151,9 +194,12 @@ export function Header() {
                           transition={
                             reducedMotion
                               ? { duration: 0 }
-                              : { type: "spring", stiffness: 360, damping: 30 }
+                              : { type: "spring", stiffness: 380, damping: 32 }
                           }
-                          className="absolute bottom-1.5 left-1/2 h-[2px] w-5 -translate-x-1/2 rounded-full bg-[#d8c3a5]"
+                          className={cn(
+                            "absolute bottom-1 left-1/2 h-[2px] w-5 -translate-x-1/2 rounded-full",
+                            isScrolled ? "bg-[#7d98ff]" : "bg-[#4b6eff]"
+                          )}
                         />
                       ) : null}
                     </Link>
@@ -163,62 +209,37 @@ export function Header() {
             </ul>
           </nav>
 
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+          {/* Right dark obsidian CTA pill */}
+          <div className="flex shrink-0 items-center">
             <MagneticLink
               href={bookingUrl || resolveHref("#contact")}
               target={bookingUrl ? "_blank" : undefined}
               rel={bookingUrl ? "noopener noreferrer" : undefined}
-              className="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-full border border-[#e5d2b5]/65 bg-[#d8c3a5] px-2.5 text-[0.625rem] font-semibold text-[#090a0c] shadow-[0_6px_20px_rgba(216,195,165,0.18)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#e5d2b5] sm:px-5 sm:text-sm"
+              className="inline-flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/15 bg-[#111318] px-3 py-2 text-[0.68rem] font-semibold text-white shadow-[0_10px_28px_rgba(0,0,0,0.28)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1e263d] sm:px-5 sm:text-sm"
             >
-              {siteContent.hero.primaryCta}
+              <Sparkles className="hidden h-3.5 w-3.5 text-[#7d98ff] sm:inline" aria-hidden="true" />
+              <span>{siteContent.hero.primaryCta}</span>
             </MagneticLink>
-            <button
-              ref={menuButtonRef}
-              type="button"
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={menuOpen}
-              aria-controls="mobile-navigation"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-[#14171b]/80 text-[#f5f3ef] transition-colors hover:border-[#d8c3a5]/45 hover:text-[#d8c3a5] lg:hidden"
-              onClick={() => setMenuOpen((open) => !open)}
-            >
-              <span className="relative block h-3.5 w-4" aria-hidden="true">
-                <span
-                  className={cn(
-                    "absolute left-0 top-0 block h-[2px] w-4 bg-current transition-transform duration-300",
-                    menuOpen && "translate-y-[6px] rotate-45"
-                  )}
-                />
-                <span
-                  className={cn(
-                    "absolute left-0 top-[6px] block h-[2px] w-4 bg-current transition-opacity duration-300",
-                    menuOpen ? "opacity-0" : "opacity-100"
-                  )}
-                />
-                <span
-                  className={cn(
-                    "absolute left-0 top-3 block h-[2px] w-4 bg-current transition-transform duration-300",
-                    menuOpen && "-translate-y-[6px] -rotate-45"
-                  )}
-                />
-              </span>
-            </button>
           </div>
-        </GlassSurface>
+        </div>
 
-        <GlassSurface
-          tone="dark"
+        {/* Navigation drawer dropdown (works on mobile AND desktop hamburger) */}
+        <div
           id="mobile-navigation"
           role="navigation"
-          aria-label="Mobile Navigation"
+          aria-label="Site Directory Menu"
           aria-hidden={!menuOpen}
           className={cn(
-            "absolute left-0 right-0 top-[calc(100%+0.75rem)] rounded-3xl border border-white/12 bg-[#090a0c]/92 p-3 transition-all duration-300 lg:hidden",
+            "glass-nav-pill absolute left-0 top-[calc(100%+0.75rem)] w-full max-w-sm rounded-3xl p-4 transition-all duration-300",
             menuOpen
               ? "visible translate-y-0 opacity-100"
               : "pointer-events-none invisible -translate-y-2 opacity-0"
           )}
         >
-          <ul className="grid gap-1.5">
+          <p className="px-3 pb-2 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-white/60">
+            Navigate CloudBridge
+          </p>
+          <ul className="grid gap-1">
             {navItems.map((item) => {
               const isActive =
                 (isHome && activeSection === item.id) ||
@@ -229,19 +250,19 @@ export function Header() {
                   <Link
                     href={resolveHref(item.href)}
                     tabIndex={menuOpen ? 0 : -1}
-                    className={cn(
-                      "flex min-h-12 items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium transition-colors",
-                      isActive
-                        ? "bg-[#d8c3a5]/14 text-[#d8c3a5]"
-                        : "text-[#f5f3ef]/85 hover:bg-white/5 hover:text-[#d8c3a5]"
-                    )}
                     onClick={() => setMenuOpen(false)}
+                    className={cn(
+                      "flex min-h-11 items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors",
+                      isActive
+                        ? "bg-white/15 text-white"
+                        : "text-white/85 hover:bg-white/10 hover:text-white"
+                    )}
                   >
                     <span
                       aria-hidden="true"
                       className={cn(
-                        "h-1.5 w-1.5 shrink-0 rounded-full transition-colors",
-                        isActive ? "bg-[#d8c3a5]" : "bg-[#d8c3a5]/35"
+                        "h-1.5 w-1.5 shrink-0 rounded-full",
+                        isActive ? "bg-[#7d98ff]" : "bg-white/30"
                       )}
                     />
                     <span>{item.label}</span>
@@ -249,8 +270,30 @@ export function Header() {
                 </li>
               );
             })}
+            <li>
+              <Link
+                href={resolveHref("#engagements")}
+                tabIndex={menuOpen ? 0 : -1}
+                onClick={() => setMenuOpen(false)}
+                className="flex min-h-11 items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-white"
+              >
+                <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-white/30" />
+                <span>Engagements</span>
+              </Link>
+            </li>
+            <li>
+              <Link
+                href={resolveHref("#contact")}
+                tabIndex={menuOpen ? 0 : -1}
+                onClick={() => setMenuOpen(false)}
+                className="flex min-h-11 items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-white"
+              >
+                <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-white/30" />
+                <span>Contact</span>
+              </Link>
+            </li>
           </ul>
-        </GlassSurface>
+        </div>
       </div>
     </header>
   );

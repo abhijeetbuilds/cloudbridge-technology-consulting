@@ -4,24 +4,26 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-sans text-sm font-semibold transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[10px] font-sans text-sm font-semibold transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#4b6eff] disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
         default:
-          "bg-text text-bg hover:-translate-y-0.5 hover:opacity-95",
+          "bg-[#111318] text-white shadow-[0_10px_26px_rgba(15,23,54,0.16)] hover:-translate-y-0.5 hover:bg-[#1c2336]",
         champagne:
-          "border border-[#e5d2b5]/60 bg-[#d8c3a5] text-[#090a0c] shadow-[0_6px_22px_rgba(216,195,165,0.2)] hover:-translate-y-0.5 hover:bg-[#e3d1b7]",
+          "bg-white text-[#111318] shadow-[0_10px_26px_rgba(0,0,0,0.2)] hover:-translate-y-0.5 hover:bg-[#eef2ff]",
+        cobalt:
+          "bg-[#4b6eff] text-white shadow-[0_10px_26px_rgba(75,110,255,0.28)] hover:-translate-y-0.5 hover:bg-[#3a5cf0]",
         outline:
-          "border border-white/30 bg-transparent text-text hover:-translate-y-0.5 hover:border-white/55 hover:bg-white/5",
+          "border border-white/35 bg-transparent text-white hover:-translate-y-0.5 hover:border-white/65 hover:bg-white/10",
         ghost:
-          "bg-transparent text-text-soft hover:bg-white/5 hover:text-text",
+          "bg-transparent text-[#4a5574] hover:bg-[#eceff8] hover:text-[#0f1736]",
       },
       size: {
-        default: "min-h-11 px-6 py-2.5",
+        default: "min-h-11 px-5 py-2.5",
         sm: "min-h-10 px-4 py-2 text-xs",
-        lg: "min-h-14 px-8 py-3.5",
-        icon: "h-11 w-11",
+        lg: "min-h-12 px-7 py-3",
+        icon: "h-11 w-11 rounded-full",
       },
     },
     defaultVariants: {

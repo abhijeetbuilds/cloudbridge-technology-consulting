@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" fill="none">
+  <defs>
+    <linearGradient id="api-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#192647"/>
+      <stop offset="100%" stop-color="#090f20"/>
+    </linearGradient>
+  </defs>
+  <!-- Central API Gateway Prism -->
+  <polygon points="320,74 446,144 446,276 320,346 194,276 194,144" fill="url(#api-dark)" stroke="#7d98ff" stroke-width="2.4"/>
+  <polygon points="320,118 404,166 404,254 320,302 236,254 236,166" fill="#0d1732" stroke="#d8c3a5" stroke-width="1.8"/>
+  <!-- Endpoint Nodes -->
+  <circle cx="122" cy="144" r="24" fill="url(#api-dark)" stroke="#d8c3a5" stroke-width="2"/>
+  <circle cx="122" cy="276" r="24" fill="url(#api-dark)" stroke="#7d98ff" stroke-width="2"/>
+  <circle cx="518" cy="144" r="24" fill="url(#api-dark)" stroke="#7d98ff" stroke-width="2"/>
+  <circle cx="518" cy="276" r="24" fill="url(#api-dark)" stroke="#d8c3a5" stroke-width="2"/>
+  <!-- Links -->
+  <path d="M146 144 L236 166 M146 276 L236 254 M404 166 L494 144 M404 254 L494 276" stroke="#7d98ff" stroke-width="2"/>
+  <circle cx="320" cy="210" r="20" fill="#4b6eff" stroke="#ffffff" stroke-width="2.5"/>
+</svg>

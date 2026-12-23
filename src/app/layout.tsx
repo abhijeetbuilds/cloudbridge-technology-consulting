@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Inter } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { Suspense } from "react";
 import { CardSpotlightController } from "@/components/interactive/CardSpotlightController";
-import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { GoToTopButton } from "@/components/layout/GoToTopButton";
+import { Header } from "@/components/layout/Header";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { siteContent } from "@/data/siteContent";
 import "./globals.css";
@@ -14,10 +15,10 @@ const inter = Inter({
   display: "swap",
 });
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
-  weight: "400",
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -26,12 +27,10 @@ export const metadata: Metadata = {
     default: siteContent.site.name,
     template: "%s | CloudBridge",
   },
-  description:
-    siteContent.site.description,
+  description: siteContent.site.description,
   openGraph: {
     title: siteContent.site.name,
-    description:
-      siteContent.site.description,
+    description: siteContent.site.description,
     type: "website",
     locale: "en_US",
     siteName: siteContent.site.name,
@@ -50,18 +49,19 @@ export default function RootLayout({
     <html
       id="top"
       lang="en"
-      className={`${inter.variable} ${instrumentSerif.variable} h-full antialiased`}
+      className={`${inter.variable} ${jakarta.variable} h-full antialiased`}
     >
-      <body suppressHydrationWarning className="min-h-full bg-bg text-text font-sans">
+      <body suppressHydrationWarning className="min-h-full bg-white text-[#0f1736] font-sans">
         <SmoothScrollProvider>
           <CardSpotlightController />
           <div className="flex min-h-full flex-col">
             <Header />
             <main className="flex-1">{children}</main>
-            <Suspense fallback={<footer className="h-20 border-t border-white/10 bg-black" />}>
+            <Suspense fallback={<footer className="h-20 border-t border-[#e2e6f0] bg-white" />}>
               <Footer />
             </Suspense>
           </div>
+          <GoToTopButton />
         </SmoothScrollProvider>
       </body>
     </html>

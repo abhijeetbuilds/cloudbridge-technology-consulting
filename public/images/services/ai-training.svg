@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" fill="none">
+  <defs>
+    <linearGradient id="tr-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#192647"/>
+      <stop offset="100%" stop-color="#090f20"/>
+    </linearGradient>
+  </defs>
+  <!-- Workshop Canvas Frame -->
+  <rect x="112" y="84" width="416" height="248" rx="22" fill="url(#tr-dark)" stroke="#7d98ff" stroke-width="2.4"/>
+  <rect x="148" y="120" width="176" height="114" rx="14" fill="#0d1734" stroke="#d8c3a5" stroke-width="2"/>
+  <circle cx="236" cy="177" r="28" fill="#4b6eff"/>
+  <rect x="350" y="120" width="142" height="24" rx="8" fill="#7d98ff" fill-opacity="0.38"/>
+  <rect x="350" y="162" width="124" height="18" rx="7" fill="#ffffff" fill-opacity="0.28"/>
+  <rect x="350" y="196" width="138" height="18" rx="7" fill="#d8c3a5" fill-opacity="0.55"/>
+  <!-- Cohort Nodes -->
+  <circle cx="196" cy="284" r="14" fill="#d8c3a5"/>
+  <circle cx="278" cy="284" r="14" fill="#7d98ff"/>
+  <circle cx="360" cy="284" r="14" fill="#7d98ff"/>
+  <circle cx="442" cy="284" r="14" fill="#d8c3a5"/>
+</svg>

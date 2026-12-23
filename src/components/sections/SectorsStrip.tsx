@@ -1,6 +1,5 @@
 import { Building2, HeartPulse, Landmark } from "lucide-react";
 import Link from "next/link";
-import { BlurFade } from "@/components/effects/BlurFade";
 import { sectors } from "@/data/sectors";
 
 const sectorIcons = {
@@ -17,7 +16,7 @@ export function SectorsStrip() {
       className="relative z-10 border-b border-[rgba(20,17,13,0.10)] bg-[#faf9f7] py-10 sm:py-12"
     >
       <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-12">
-        <BlurFade yOffset={12}>
+        <div>
           <p
             id="sectors-strip-heading"
             className="text-center font-sans text-xs font-medium uppercase tracking-[0.28em] text-[#7a5f2e]"
@@ -47,7 +46,7 @@ export function SectorsStrip() {
               );
             })}
           </div>
-        </BlurFade>
+        </div>
       </div>
     </section>
   );
